@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carta de Navidad para Yuliana 🎄</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family: "Segoe UI",sans-serif;}
+body{
+    background:radial-gradient(circle at top,#1c2b4a, #0b1021);
+    color: #fff;
+    min-height:100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+    padding: 16px;
+}        
+
+.sprite-pixel{
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+.pantalla{
+    display: none;
+    width: 100%;
+    max-width: 720px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 2px solid rgba(255,255,255,0.18);
+    border-radius: 18px;
+    padding: 22px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    backdrop-filter: blur(6px);
+}
+
+.pantalla.activa{display: block;}
+
+h1{color:#ffe082; font-size: 1.6rem;margin-bottom:8px;}
+p{color:#e0e6ed;line-height: 1.5;margin: 8px 0;}
+
+button{
+    background: #ffca28;
+    color: #181818;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor:pointer;
+    transition: transform .15s ease;
+    margin: 4px;
+}
+button:hover{transform: translateY(-2px);}
+.btn-sec{background: rgba(255,255,255,0.16);color: #fff;}
+
+/* Nieve navideña pulida */
+.copo{
+    position: fixed;
+    top: -24px;
+    color: #fff;
+    animation: caer linear infinite;
+    z-index: 1;
+    pointer-events: none;
+    user-select: none;
+    text-shadow: 0 0 6px rgba(255,255,255,0.6);
+}
+@keyframes caer{
+    0%{transform: translateY(-24px) translateX(0px) rotate(0deg);}
+    50%{transform: translateY(55vh) translateX(14px) rotate(180deg);}
+    100%{transform: translateY(112vh) translateX(-10px) rotate(360deg);}
+}
+
+.zzz{
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 22px;
+    font-weight: bold;
+    color: #90caf9;
+    animation: flotarZ 1.4s infinite alternate;
+}
+@keyframes flotarZ{
+    from{transform: translate(18px, 4px);opacity: .45;}
+    to{transform: translate(28px, -8px);opacity: 1;}
+}
+
+.salto-despertar{
+    animation: saltoAlegria .48s ease 2;
+}
+@keyframes saltoAlegria{
+    0%,100%{transform: translateY(0) scale(1)}
+    50%{transform: translateY(-18px) scale(1.12);}
+}
+
+/* Flor de 5 pétalos */
+.flor-wrap{
+    position: relative;
+    width: 310px;
+    height: 310px;
+    margin: 14px auto;
+}
+
+.centro-flor{
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 74px;height: 74px;
+    border-radius: 50%;
+    background: #ffca28;
+    display: flex;align-items: center;justify-content: center;
+    z-index: 3;
+    box-shadow:0 0 22px rgba(255,202,40,0.7);
+}
+
+.petalo{
+    position: absolute;
+    top: 50%;left: 50%;
+    width: 106px;height: 46px;
+    border-radius: 8px;
+    border: 2px solid rgba(255,255,255,0.28);
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.p1{transform: translate(-50%,-50%) rotate(0deg) translate(110px) rotate(0deg)}
+.p2{transform: translate(-50%,-50%) rotate(72deg) translate(110px) rotate(-72deg)}
+.p3{transform: translate(-50%, -50%) rotate(144deg) translate(110px) rotate(-144deg)}
+.p4{transform: translate(-50%, -50%) rotate(216deg) translate(110px) rotate(-216deg)}
+.p5{transform: translate(-50%, -50%) rotate(288deg) translate(110px) rotate(-288deg)}
+
+.petalo.activo{
+    background: linear-gradient(135deg,#ff6f91,#ff9671);
+    color: #fff;
+    animation: brillo 1.6s infinite alternate;
+}
+@keyframes brillo{
+    from{box-shadow: 0 0 10px #ff6f91;}
+    to{box-shadow: 0 0 24px #ffe082;}
+}
+.petalo.cerrado-vacio{
+    background: rgba(255,255,255,0.12);
+    color: #90a4ae;
+}
+
+/* Mini fotos dentro del pétalo 1 */
+.grid-fotos{
+   display: grid;
+   grid-template-columns: repeat(auto-fit,minmax(145px,1fr));
+   gap: 12px;
+   margin: 16px 0;
+}
+
+.mini-card{
+   background: rgba(15,23,42,0.9);
+   border:2px solid rgba(255,224,130,0.45);
+   border-radius: 10px;
+   padding: 10px;
+   cursor:pointer;
+}
+
+.mini-card:hover{border-color: #ffd54f;transform: translateY(-3px)}
+.mini-thumb{
+   height: 78px;
+   background: rgba(255,255,255,0.06);
+   border-radius: 6px;
+   display: flex;align-items: center;justify-content: center;
+   gap:6px;
+   margin-bottom: 8px;
+}
+
+.mini-titulo{font-size: 13px; font-weight: bold;color:#ffe082}
+.foto-recuerdo{
+   width: 110px;
+   max-height: 120px;
+   object-fit: cover;
+   margin: 8px auto 12px;
+   display: block;
+   border-radius: 6px;
+   border: 2px solid #ffd54f;
+   image-rendering: pixelated;
+   image-rendering: crisp-edges;
+}
+
+.marco-recuerdo {
+    position: relative;
+    display: inline-block;
+    margin: 8px auto 12px;
+}
+
+.marco-recuerdo .foto-recuerdo {
+    margin: 0;
+    transition: opacity 0.9s ease, filter 0.9s ease;
+}
+
+.marco-recuerdo.victoria-planta .foto-recuerdo {
+    opacity: 0;
+    filter: brightness(0.3) blur(2px);
+}
+
+.marco-recuerdo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #f5f5f5;
+    border: 2px solid #dcdcdc;
+    border-radius: 6px;
+    box-shadow: inset 0 -10px 18px rgba(0, 0, 0, 0.14), 0 4px 12px rgba(0, 0, 0, 0.35);
+    opacity: 0;
+    transform: translateY(-100%);
+    pointer-events: none;
+}
+
+.marco-recuerdo.victoria-planta::after {
+    animation: caerMantaBlanca 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes caerMantaBlanca {
+    0% { opacity: 0.4; transform: translateY(-100%);}
+    65% { opacity: 1; transform: translateY(4%);}
+    100% {opacity: 1; transform: translateY(0%);}
+}
+
+@keyframes temblorTorcido {
+    0% {transform: translate(0, 0) rotate(0deg); filter: hue-rotate(0deg) contrast(1.2);}
+    25% {transform: translate(-3px, 2px) rotate(-3deg); filter: hue-rotate(90deg) contrast(1.5);}
+    50% {transform: translate(-3px, -2px) rotate(-3deg); filter: hue-rotate(180deg) contrast(1.5);}
+    75% {transform: translate(-2px, -2px) rotate(-2deg); filter: hue-rotate(270deg) contrast(1.4);}
+    100% {transform: translate(0, 0) rotate(0deg); filter: hue-rotate(360deg) contrast(1.2);}
+}
+
+.marco-recuerdo.fase-torcida .foto-recuerdo {
+    animation: temblorTorcido 0.35s infinite;
+}
+
+@keyframes quemarYCarbonizar {
+    0% {
+        filter: brightness(1) contrast(1) sepia(0);
+        box-shadow: 0 0 8px #ff6d00, 0 0 18px #ff1744;
+        border-color: #ff9100;
+        transform: scale(1);
+    }
+    35% {
+        filter: brightness(1.3) contrast(1.2) sepia(0.4);
+        box-shadow: 0 -6px 22px #ffd54f, 0 0 32px #ff3d00;
+        background-color: #ff3d00;
+        transform: translate(-1px, -2px) scale(1.03);
+    }
+    70% {
+        filter: brightness(0.75) contrast(1.3) sepia(0.7);
+        box-shadow: 0 -4px 16px #ff6d00, 0 0 24px #b71c1c;
+        border-color: #bf360c;
+        transform: translate(1px, -1px) scale(0.99);
+    }
+    100% {
+        filter: brightness(0.45) contrast(1.35) sepia(0.85) grayscale(0.45);
+        box-shadow: 0 0 10px rgba(255, 87, 34, 0.45);
+        border-color: #4e342e;
+        transform: scale(0.97);
+    }
+}
+
+.foto-recuerdo.quemado {
+    animation: quemarYCarbonizar 3.5s ease-in-out forwards;
+}
+
+/* Escenario pixel art y diálogos */
+.escenario-pixel{
+   min-height: 160px;
+   background: rgba(0,0,0,0.38);
+   border: 2px solid rgba(255,255,255,0.16);
+   border-radius: 12px;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   gap: 28px;
+   padding: 14px;
+   margin-bottom: 14px;
+}
+.anim-flotar{animation: flotar 1.8s ease-in-out infinite;}
+@keyframes flotar{0%,100%{transform: translateY(0)}50%{transform: translateY(-7px)}}
+
+.anim-ojos-cerrados{animation: respirarCerrado 2.2s ease-in-out infinite;}
+@keyframes respirarCerrado{
+    0%,100%{transform: scaleY(0.96) translateY(0);}
+    50%{transform: scaleY(1) translateY(-3px);}
+}
+
+.anim-pelea{animation: temblor .28s infinite;}
+@keyframes temblor{0%,100%{transform: translateX(0)}50%{transform: translateX(6px)}}
+
+.anim-golpe-planta{animation: embestidaPlanta .38s ease;}
+@keyframes embestidaPlanta{
+    0%{transform: translateX(0) scale(1);}
+    45%{transform: translateX(18px) scale(1.08);}
+    100%{transform: translateX(0) scale(1);}
+}
+
+.anim-abrazo{animation: abrazo .95s ease-in-out infinite;}
+@keyframes abrazo{0%,100%{transform: scale(1)}50%{transform: scale(1.08)}}
+
+.dialogo{
+   background: rgba(15,23,42,0.95);
+   border:3px solid #ffd54f;
+   border-radius: 8px;
+   padding: 14px;
+   text-align: left;
+   margin-bottom: 12px;
+   box-shadow: 0 5px 0 rgba(0,0,0,0.45);
+}
+.dialogo b{
+   font-family: 'Courier New', Courier, monospace;
+   color:#ffd54f;
+   text-transform: uppercase;
+}
+
+/* Barra de pelea y tres en raya */
+.barra{width:100%;max-width: 340px;height: 18px;background: #263238;border-radius: 8px;overflow: hidden;margin: 8px auto;}
+#vidaCuervo{height:100%;background: #ef5350;width: 100%;transition: .25s}
+.tablero{display: grid;grid-template-columns: repeat(3,1fr);gap:8px;max-width: 255px;margin: 14px auto}
+.casilla{
+   background: rgba(255,255,255,0.12);
+   border:2px solid rgba(255,224,130,0.4);
+   height: 78px;
+   display: flex;align-items: center;justify-content: center;
+   border-radius: 10px;cursor: pointer;
+}
+.controles-fila{display: flex;gap:10px;justify-content: center;flex-wrap:wrap;margin-top: 10px;}
+
+/* Cortina roja final */
+.cortina{
+   position: fixed;inset: 0;z-index: 50;
+   display: none;align-items: center;justify-content: center;
+}
+
+.cortina.visible{display: flex;}
+.panel-cortina{
+   position: absolute;top: 0;bottom: 0;width: 50%;
+   background: linear-gradient(90deg,#7f0000,#c62828,#8e0000);
+   transition: transform 1.1s ease-in-out;
+}
+
+.panel-cortina.izquierda{left: 0;transform: translateX(-100%);}
+.panel-cortina.derecha{right: 0; transform: translateX(100%);}
+.cortina.cerrada .panel-cortina.izquierda,
+.cortina.cerrada .panel-cortina.derecha{transform: translateX(0)}
+.texto-fin{
+   position: relative;z-index: 2;text-align: center;
+   opacity: 0;transition:opacity .8s ease .9s;
+}
+
+.cortina.cerrada .texto-fin{opacity: 1;}
+.texto-fin h2{font-size: 2rem;color: #ffe082;margin-bottom: 8px;}
+.texto-fin p{font-size: 2.4rem;font-weight:bold;letter-spacing: 6px;margin-bottom: 16px;}
+
+#zonaPeleaTinker {
+   max-width: 420px;
+   margin: 12px auto;
+   padding: 12px;
+   border-radius: 12px;
+   background: rgba(15, 23, 42, 0.85);
+   color: #fff;
+   text-align: center;
+}
+
+.barra-vida-box {
+   margin-bottom: 10px;
+   text-align: left;
+}
+
+.barra-fondo {
+   width: 100%;
+   height: 14px;
+   background: rgba(255, 255, 255, 0.18);
+   border-radius: 999px;
+   overflow: hidden;
+   margin-top: 4px;
+}
+
+.barra-relleno {
+   width: 100%;
+   height: 100%;
+   background: #4caf50;
+   transition: width 0.25s ease, background 0.25s ease;
+}
+
+.arena-tinker {
+   position: relative;
+   width: 100%;
+   height: 130px;
+   margin-top: 10px;
+   border: 2px dashed #ffd54f;
+   border-radius: 10px;
+   overflow: hidden;
+   background: rgba(255, 255, 255, 0.04);
+}
+
+.btn-atacar-tinker {
+   position: absolute;
+   left: 20px;
+   top: 20px;
+   padding: 8px 14px;
+   border: none;
+   border-radius: 8px;
+   background: #ffd54f;
+   color: #111;
+   font-weight: bold;
+   cursor: pointer;
+   transition: top 0.18s ease, left 0.18s ease;
+}
+
+.anim-bailar {
+   animation: bailarPlanta 0.55s ease-in-out infinite;
+   transform-origin: center bottom;
+}
+
+@keyframes bailarPlanta {
+   0%, 100% { transform: translateY(0) rotate(0deg) scale(1);}
+   25% {transform: translateY(-6px) rotate(-8deg) scale(1.05);}
+   75% {transform: translateY(-6px) rotate(-8deg) scale(1.05);}
+}
+
+</style>
+</head>
+<body>
+
+   <div class="copo" style="left: 8%;font-size: 15px;opacity: 0.7;animation-duration: 7s;animation-delay: -1s;">❄</div>
+   <div class="copo" style="left: 18%;font-size: 20px;opacity: 0.9;animation-duration: 9s;animation-delay: -4s;">❄</div>
+   <div class="copo" style="left: 29%;font-size: 13px;opacity: 0.65;animation-duration: 6.5s;animation-delay: -2s;">❄</div>
+   <div class="copo" style="left: 41%;font-size: 19px;opacity: 0.85;animation-duration: 8.5s;animation-delay: -5s;">❄</div>
+   <div class="copo" style="left: 54%;font-size: 16px;opacity: 0.75;animation-duration: 7.5s;animation-delay: -3s;">❄</div>
+   <div class="copo" style="left: 67%;font-size: 21px;opacity: 0.9;animation-duration: 10s;animation-delay: -6s;">❄</div>
+   <div class="copo" style="left: 79%;font-size: 14px;opacity: 0.7;animation-duration: 6.8s;animation-delay: -1.5s;">❄</div>
+   <div class="copo" style="left: 91%;font-size: 18px;opacity: 0.85;animation-duration: 8.2s;animation-delay: -3.5s;">❄</div>
+
+   <audio id="musica" loop>
+      <source src="jingle-bell.m4a">
+   </audio>
+
+   <!-- Sprites SVG Pixel Art -->
+   <svg width="0" height="0" style="position: absolute;">
+      <defs>
+         <g id="sprite-planta-dormida">
+            <rect x="6" y="12" width="4" height="3" fill="#8d5524"/>
+            <rect x="5" y="13" width="6" height="3" fill="#a46832"/>
+            <rect x="7" y="8" width="2" height="4" fill="#27ae60"/>
+            <rect x="4" y="7" width="3" height="2" fill="#2ecc71"/>
+            <rect x="9" y="7" width="3" height="2" fill="#2ecc71"/>
+            <rect x="6" y="4" width="4" height="4" fill="#27ae60"/>
+            <rect x="7" y="6" width="1" height="1" fill="#111"/>
+            <rect x="9" y="6" width="1" height="1" fill="#111"/>
+         </g>
+
+         <g id="sprite-planta-ojos-cerrados">
+            <rect x="6" y="12" width="4" height="3" fill="#8d5524"/>
+            <rect x="5" y="13" width="6" height="3" fill="#a46832"/>
+            <rect x="7" y="8" width="2" height="4" fill="#2ecc71"/>
+            <rect x="4" y="6" width="3" height="3" fill="#4cd964"/>
+            <rect x="9" y="6" width="3" height="3" fill="#4cd964"/>
+            <rect x="6" y="4" width="4" height="4" fill="#2ecc71"/>
+            <rect x="7" y="6" width="1" height="1" fill="#111"/>
+            <rect x="9" y="6" width="1" height="1" fill="#111"/>
+         </g>
+
+         <g id="sprite-planta">
+            <rect x="6" y="12" width="4" height="3" fill="#8d5524"/>
+            <rect x="5" y="13" width="6" height="3" fill="#a46832"/>
+            <rect x="7" y="8" width="2" height="4" fill="#2ecc71"/>
+            <rect x="4" y="6" width="3" height="3" fill="#4cd964"/>
+            <rect x="9" y="6" width="3" height="3" fill="#4cd964"/>
+            <rect x="6" y="4" width="4" height="4" fill="#27ae60"/>
+            <rect x="7" y="5" width="1" height="1" fill="#111"/>
+            <rect x="9" y="5" width="1" height="1" fill="#111"/>
+         </g>
+
+         <g id="sprite-planta-navidad">
+            <use href="#sprite-planta"/>
+            <rect x="6" y="1" width="4" height="2" fill="#e53935"/> 
+            <rect x="5" y="3" width="6" height="1" fill="#ffffff"/>
+            <rect x="10" y="1" width="2" height="2" fill="#ffffff"/>
+         </g>
+          
+         <g id="sprite-cuervo">
+            <rect x="5" y="1" width="2" height="3" fill="#d4a359"/>
+            <rect x="10" y="1" width="2" height="3" fill="#d4a359"/>
+            <rect x="6" y="4" width="5" height="4" fill="#23272e"/>
+            <rect x="11" y="5" width="3" height="2" fill="#fbc02d"/>
+            <rect x="9" y="5" width="1" height="1" fill="#ff3d00"/>
+            <rect x="4" y="8" width="6" height="5" fill="#181b20"/>
+            <rect x="2" y="8" width="2" height="4" fill="#374151"/>
+            <rect x="5" y="13" width="2" height="2" fill="#d4a359"/>
+            <rect x="8" y="13" width="2" height="2" fill="#d4a359"/>
+            <rect x="10" y="11" width="4" height="2" fill="#181b20"/>
+         </g>
+
+         <g id="sprite-duende">
+            <rect x="6" y="1" width="4" height="2" fill="#2e7d32"/>
+            <rect x="5" y="3" width="6" height="1" fill="#fff"/>
+            <rect x="6" y="4" width="4" height="3" fill="#ffe0b2"/>
+            <rect x="5" y="7" width="6" height="4" fill="#43a047"/>
+            <rect x="6" y="11" width="4" height="3" fill="#c62828"/>
+         </g>
+      </defs>
+   </svg>
+
+   <!-- 0: PLANTA DORMIDA -->
+   <section id="p0" class="pantalla activa" onclick="despertarPlanta()" style="cursor: pointer;">
+      <div id="zzzIndicador" class="zzz">Zzz...</div>
+      <svg id="svgInicioPlanta" class="sprite-pixel anim-ojos-cerrados" width="104" height="104" viewBox="0 0 16 16">
+         <use id="usoInicialPlanta" href="#sprite-planta-dormida"/>
+      </svg>
+      <h1 id="tituloInicio">Shhh... la plantita está dormida</h1>
+      <p id="textoInicio">Toca la pantalla para despertarla y abrir tu carta de Navidad 🎄</p>
+   </section>
+
+   <!-- 1: FLOR CON 5 PÉTALOS -->
+   <section id="p1" class="pantalla">
+      <h1>🌸 Nuestra flor de 5 pétalos 🌸</h1>
+      <p id="subtituloFlor">Los 5 pétalos están cerrados. Toca el Pétalo 1 brillante para ver las mini fotos.</p>
+
+      <div class="flor-wrap">
+         <div class="centro-flor">
+            <svg class="sprite-pixel" width="46" height="46" viewBox="0 0 16 16"><use href="#sprite-planta"/></svg>
+         </div>
+         <button class="petalo p1 activo" onclick="abrirPetalo1()">Pétalo 1 ✨</button>
+         <button class="petalo p2 cerrado-vacio" onclick="avisoCerrado(2)">Pétalo 2 🔒</button>
+         <button class="petalo p3 cerrado-vacio" onclick="avisoCerrado(3)">Pétalo 3 🔒</button>
+         <button class="petalo p4 cerrado-vacio" onclick="avisoCerrado(4)">Pétalo 4 🔒</button>
+         <button class="petalo p5 cerrado-vacio" onclick="avisoCerrado(5)">Pétalo 5 🔒</button>
+      </div>
+   </section>
+
+   <!-- 2: PÉTALO 1 CON MINI FOTOS -->
+   <section id="p2" class="pantalla">
+      <h1>✨ Pétalo 1: Mini Fotos de Recuerdos ✨</h1>
+      <p>Toca cada mini foto para vivir la mini historia con la plantita.</p>
+      
+      <div id="gridMiniFotos" class="grid-fotos"></div>
+
+      <div class="controles-fila">
+         <button onclick="ir('p6')">Ir al cierre navideño 🎅</button>
+         <button class="btn-sec" onclick="ir('p1')">Cerrar pétalo</button>
+      </div>
+   </section>
+
+   <!-- 3: MINI HISTORIA DE UNA FOTO -->
+   <section id="p3" class="pantalla">
+      <h1 id="tituloHistoria">Recuerdo</h1>
+      <div class="escenario-pixel" id="escenaMini"></div>
+      <div id="marcoRecuerdo" class="marco-recuerdo">
+         <img id="imgHistoria" class="foto-recuerdo" src="" alt="Foto del recuerdo" onerror="this.style.display='none'">
+      </div>
+      <div id="zonaPeleaTinker" style="display: none;">
+         <div class="barra-vida-box">
+            <span>🧚 Tinker Bell: <strong id="hpTinkerTxt">100</strong>/100</span>
+            <div class="barra-fondo"><div id="barraTinker" class="barra-relleno"></div></div>
+         </div>
+
+         <div class="barra-vida-box">
+            <span>🌿 Plantita: <strong id="hpPlantaTxt">100</strong>/100</span>
+            <div class="barra-fondo"><div id="barraPlanta" class="barra-relleno"></div></div>
+         </div>
+
+         <p id="estadoPeleaTinker" style="font-size: 13px; color: #ffd54f; margin: 6px 0;">
+            ¡Atrapa a Tinker Bell antes de que te llene de polvo tóxico!
+         </p>
+
+         <div id="arenaTinker" class="arena-tinker">
+            <button id="btnGolpeTinker" class="btn-atacar-tinker" onclick="golpearTinkerBell()">
+               🌿 ¡Latigazo de raíz!
+            </button>
+         </div>
+      </div>
+
+      <div id="listaDialogos"></div>
+
+      <div class="controles-fila">
+         <button class="btn-sec" onclick="ir('p2')">Volver a mini fotos</button>
+      </div>
+   </section>
+
+   <!-- 4: PELEA CON EL CUERVO DRAGÓN -->
+   <section id="p4" class="pantalla">
+      <h1>⚔ Pelea: la plantita vs el Cuervo Dragón ⚔</h1>
+      <div class="escenario-pixel">
+         <svg id="spritePeleaPlanta" class="sprite-pixel anim-flotar" width="84" height="84" viewBox="0 0 16 16"><use href="#sprite-planta"/></svg>
+         <svg id="spritePeleaCuervo" class="sprite-pixel anim-pelea" width="80" height="80" viewBox="0 0 16 16"><use href="#sprite-cuervo"/></svg>
+      </div>
+      <div class="dialogo"><b>Cuervo Dragón:</b> "¡Voy a quemar todo con mi fuego! 🔥"</div>
+      <div class="dialogo"><b>🌿 Plantita:</b> "¡No podrás! ¡Mi escudo de raíces y tentáculos nos protege! 🌿"</div>
+      <div class="barra"><div id="vidaCuervo"></div></div>
+      <button onclick="golpearCuervo()">¡DEFENDER Y ATACAR! 🌿</button>
+      <p id="textoPelea">Toca 5 veces.</p>
+
+      <div id="finalPelea" style="display: none; margin-top: 14px;">
+         <div class="dialogo"><b>Cuervo Dragón:</b> "Perdón... tu defensa es muy fuerte, no quise quemar nuestro recuerdo."</div>
+         <div class="escenario-pixel anim-abrazo">
+            <svg class="sprite-pixel anim-ojos-cerrados" width="78" height="78" viewBox="0 0 16 16"><use href="#sprite-planta-ojos-cerrados"/></svg>
+            <svg class="sprite-pixel" width="74" height="74" viewBox="0 0 16 16"><use href="#sprite-cuervo"/></svg>
+         </div>
+         <div class="dialogo"><b>🌿 Plantita:</b> "Todo bien, amigo cuervo. Aquí seguimos charlando y recordando."</div>
+         <button onclick="ir('p5')">Seguir al Tres en raya 🎮</button>
+      </div>
+      <div class="controles-fila">
+         <button class="btn-sec" onclick="ir('p2')">Volver a mini fotos</button>
+      </div>
+   </section>
+
+   <!-- 5: TRES EN RAYA -->
+   <section id="p5" class="pantalla">
+      <h1>🎮 Tres en Raya con la plantita 🎮</h1>
+      <div class="dialogo"><b>🌿 Plantita:</b> "¡Vamos a jugar, Yuliana! Tú eres la plantita y jugamos contra el cuervo."</div>
+      <p id="turno">Te toca a ti (plantita)</p>
+      <div class="tablero" id="tablero"></div>
+      <p id="resultado" style="font-weight: bold; color: #ffe082;"></p>
+      <div class="controles-fila">
+         <button onclick="crearTablero()">Reiniciar tablero</button>
+         <button class="btn-sec" onclick="ir('p2')">Volver a mini fotos</button>
+      </div>
+   </section>
+
+   <!-- 6: CIERRE NAVIDEÑO -->
+   <section id="p6" class="pantalla">
+      <h1>🎄 ¡Feliz Navidad, Yuliana! 🎄</h1>
+      <div class="escenario-pixel">
+         <svg class="sprite-pixel anim-flotar" width="70" height="70" viewBox="0 0 16 16"><use href="#sprite-duende"/></svg>
+         <svg class="sprite-pixel anim-abrazo" width="88" height="88" viewBox="0 0 16 16"><use href="#sprite-planta-navidad"/></svg>
+         <svg class="sprite-pixel anim-flotar" width="70" height="70" viewBox="0 0 16 16"><use href="#sprite-duende"/></svg>
+      </div>
+      <div class="dialogo"><b>🌿 Plantita:</b> "Este primer pétalo brillaba porque guardaba todos esos recuerdos, y los otros 4 esperan los que vengan. ¡Feliz Navidad, Yuliana!"</div>
+      <div class="controles-fila">
+         <button onclick="cerrarCortinaFinal()">Cerrar telón 🎭</button>
+         <button class="btn-sec" onclick="ir('p1')">Volver a la flor</button>
+      </div>
+   </section>
+
+   <!-- CORTINA ROJA FINAL -->
+   <div id="cortinaFinal" class="cortina">
+      <div class="panel-cortina izquierda"></div>
+      <div class="panel-cortina derecha"></div>
+      <div class="texto-fin">
+         <h2>🎄 Feliz Navidad, Yuliana 🎄</h2>
+         <p>FIN</p>
+         <button onclick="reiniciarTodo()">Volver a empezar</button>
+      </div>
+   </div>
+
+   <script>
+      const miniHistorias = [
+         {
+            titulo: "Nuestra plantita 💚",
+            foto: "foto.jpg",
+            sprites: ["sprite-planta"],
+            dialogos: [
+               ["🌿 Plantita", "¡Hola Yuliana! Ya desperté y soy la protagonista de tu carta de Navidad."],
+               ["🌿 Plantita", "Cada mini foto de este primer pétalo guarda un recuerdo especial contigo."]
+            ]
+         },
+         {
+            titulo: "Videos repetidos y el baile 🕺",
+            foto: "",
+            audioBaile: "baile.m4a",
+            bailar: true,
+            sprites: ["sprite-planta"],
+            dialogos: [
+               ["Recuerdo", "Siempre te molestaba que te mandara videos repetidos porque no tenías qué decir sobre ellos, jajajaja, hasta que me empezaste a mandar ese cantante y me tocó un baile por un reto."],
+               ["🌿 Plantita", "Bueno, defiendo las mismas palabras de mi amo: él mismo se buscó su baile reto."],
+               ["🌿 Plantita", "Además, hay que admitirlo, esa canción está tan pegadiza que hasta a mí me dan ganas de moverme. ¡Oh, yeah, mírame cómo me muevo!"]
+            ]
+         },
+         {
+            titulo: "Tres en raya (9 de diciembre) 🎮",
+            foto: "",
+            sprites: ["sprite-planta", "sprite-cuervo"],
+            irATateti: false,
+            esTateti: true,
+            dialogos: [
+               ["Recuerdo", "El juego de tres en raya donde me pusiste el reto de publicar que soy gay en mis estados, y de tanto insistir, al final gané y te reté -a ti y a tu casi algo- a que me mandaras una foto sin camisa, jajajaja, qué recuerdo."],
+               ["🌿 Plantita", "Vaya, mi dueño sí que es malo jugando tres en raya. ¿Cómo pierdes tanto si es re fácil empatar? A ver, vamos a probar tus habilidades."],
+               ["🌿 Plantita", "Pero bueno, no te distraigo mucho, que más adelante nos espera un reto bien serio."]
+            ]
+         },
+         {
+            titulo: "Tinker Bell torcida ✨",
+            foto: "Tinker Bell torcidad.png",
+            sprites: ["sprite-planta-ojos-cerrados"],
+            dialogos: [
+               ["Recuerdo", "La primera vez que dibujamos me costó entender esa mecánica de dibujo, y aunque salió el dibujo, la pobre Tinker Bell quedó toda torcida."],
+               ["🌿 Plantita", "¡Pobre Tinker Bell, la dejaron torcida! Bueno, vamos a ver otro cuadro de recuerdos."],
+               ["🌿 Plantita", "¡Uff, al fin duro trabajo! Tranquila, si no dices nada no te va a pasar nada... mejor tapo ese cuadro y seguimos."]
+            ]
+         },
+         {
+            titulo: "El Cuervo Dragón 🐉",
+            foto: "cuervo dragon.png",
+            sprites: ["sprite-planta", "sprite-cuervo"],
+            esPelea: true,
+            dialogos: [
+               ["🌿 Plantita", "¡Hey amigo! ¿Por qué tan enfadado? ¡Acabas de quemar tu recuerdo!"],
+               ["🐲 Cuervo Dragón", "No me importa, me crearon el 27 de agosto y sentí que me reemplazaron muy rápido con esos dragones de IA."],
+               ["🌿 Plantita", "No estás solo, cuervo. Yo también soy un dibujo y aquí estamos en el programa charlando; tu dueño sí te recuerda."],
+               ["🐲 Cuervo Dragón", "¿Cómo crees que es eso?... Gracias por decirlo."]
+            ]
+         },
+         {
+            titulo: "Foto de perfil en pareja 🎀",
+            foto: "",
+            sprites: ["sprite-planta"],
+            dialogos: [
+               ["Recuerdo", "Esta foto fue una sorpresa porque no pensé compartir con alguien esta foto de anime; primera vez con una amiga, se sintió chévere aunque morías de pena."],
+               ["🌿 Plantita", "¡Qué bonito detalle! A veces da un poquito de pena al principio, pero lo importante es divertirse."]
+            ]
+         },
+         {
+            titulo: "De nuevo a la escuela 🏫",
+            foto: "inicio de escuela.jpg",
+            sprites: ["sprite-planta"],
+            dialogos: [
+               ["Recuerdo", "El día que entraste a la escuela me alegré por ti porque querías mucho estudiar y terminar tu ciclo escolar."],
+               ["🌿 Plantita", "¡Felicidades por entrar de nuevo a la escuela! Qué bueno que estés esforzándote por terminar tu año."],
+               ["🌿 Plantita", "Igual yo qué voy a saber de trabajo o estudio si soy una planta... ¡Ventajas de ser un objeto animado!"]
+            ]
+         },
+         {
+            titulo: "Regalo del Día de la Mujer 🎁",
+            foto: "",
+            sprites: ["sprite-planta-navidad"],
+            dialogos: [
+               ["Recuerdo", "El regalo del Día de la Mujer que te hice; ahora que veo el video me da risa recordarlo porque no sé qué hice ahí."],
+               ["🌿 Plantita", "¡Con razón mi amo está soltero, aunque qué envidia! Pero yo también quiero mi regalo."],
+               ["🌿 Plantita", "¡Mira, apareció un regalo rojo con moño blanco! ¡Eso es para mí!"]
+            ]
+         },
+         {
+            titulo: "Primera vez en IG con música y foto 🎵",
+            foto: "",
+            sprites: ["sprite-planta-ojos-cerrados"],
+            dialogos: [
+               ["Recuerdo", "La primera vez que publiqué algo en IG con mi foto y música contigo fue por un video que viste, y ahí se notó que editar no era mi fuerte."],
+               ["🌿 Plantita", "¡Qué bonito! Aunque sigo con mi duda existencial de por qué en tantos videos conjuntos meten actores famosos."]
+            ]
+         },
+         {
+            titulo: "El inicio de la amistad y cierre navideño 🎄",
+            foto: "inicio de la amistad.jpg",
+            audioRecuerdo: "last-christmas.m4a",
+            sprites: ["sprite-planta-navidad"],
+            dialogos: [
+               ["Recuerdo", "En mi opinión este es el recuerdo más importante: la primera vez que nos conocimos y empezó esta aventura de amistad a distancia."],
+               ["🌿 Plantita", "¡Oh, qué hermoso comienzo de esta amistad! Me hacen llorar de la emoción."],
+               ["🌿 Plantita", "Estos han sido todos los recuerdos de este primer pétalo; los demás pétalos esperan más historias. ¡Feliz Navidad, Yuliana!"]
+            ]
+         }
+      ];
+
+
+      let yaDesperto = false, golpes = 0, juego = [], turnojugador = true, terminado = false;
+
+      function despertarPlanta() {
+         if (yaDesperto) return;
+         yaDesperto = true;
+
+         const audio = document.getElementById("musica");
+         if (audio) audio.play().catch(() => {});
+
+         document.getElementById("usoInicialPlanta").setAttribute("href", "#sprite-planta");
+         document.getElementById("svgInicioPlanta").classList.remove("anim-ojos-cerrados");
+         document.getElementById("svgInicioPlanta").classList.add("salto-despertar");
+         document.getElementById("zzzIndicador").innerText = "✨ ¡Aaaah! ✨";
+         document.getElementById("tituloInicio").innerText = "¡Ya desperté, Yuliana! 💚";
+         document.getElementById("textoInicio").innerText = "Abriendo nuestra flor de recuerdos...";
+
+         setTimeout(() => {
+            ir('p1');
+         }, 1500);
+      }
+
+      function ir(id) {
+         const audioRecuerdo = document.getElementById("audioRecuerdo");
+         if (audioRecuerdo) {
+            audioRecuerdo.pause();
+            audioRecuerdo.currentTime = 0;
+         }
+         const musicaFondo = document.getElementById("musica");
+         if (musicaFondo && yaDesperto && musicaFondo.paused) {
+            musicaFondo.play().catch(() => {});
+         }
+         limpiarPeleaTinkerBell();
+         document.querySelectorAll(".pantalla").forEach(p => p.classList.remove("activa"));
+         document.getElementById(id).classList.add("activa");
+         if (id === "p2") renderMiniFotos();
+         if (id === "p4") resetPelea();
+         if (id === "p5") crearTablero();
+      }
+
+      function avisoCerrado(num) {
+         document.getElementById("subtituloFlor").innerText =
+            `El Pétalo ${num} está cerrado y vacío, esperando futuros recuerdos.`;
+      }
+
+      function abrirPetalo1() {
+         ir("p2");
+      }
+
+      let hpTinker = 100;
+      let hpPlanta = 100;
+      let intervaloTinker = null;
+
+      function iniciarPeleaTinkerBell() {
+         hpTinker = 100;
+         hpPlanta = 100;
+         actualizarBarrasTinker();
+
+         const marco = document.getElementById("marcoRecuerdo");
+         if (marco) marco.classList.remove("victoria-planta", "fase-torcida");
+
+         const zona = document.getElementById("zonaPeleaTinker");
+         const btn = document.getElementById("btnGolpeTinker");
+         const estado = document.getElementById("estadoPeleaTinker");
+
+         if (zona) zona.style.display = "block";
+         if (btn) btn.style.display = "inline-block";
+         if (estado) estado.textContent = "¡Dale clic al botón antes de que escape!";
+
+         clearInterval(intervaloTinker);
+         intervaloTinker = setInterval(() => {
+            const dano = hpTinker <= 50 ? 14 : 8;
+            hpPlanta = Math.max(0, hpPlanta - dano);
+            actualizarBarrasTinker();
+            moverBotonTinker();
+
+            if (hpPlanta <= 0) {
+               clearInterval(intervaloTinker);
+               if (btn) btn.style.display = "none";
+               if (estado) estado.textContent = "💫 ¡Te mareó con polvo de hadas! Vuelve a mini fotos e inténtalo de nuevo.";
+            }
+         }, 1300);
+      }
+
+      function golpearTinkerBell(){
+         if (hpTinker <= 0 || hpPlanta <= 0) return;
+
+         hpTinker = Math.max(0, hpTinker - 15);
+         actualizarBarrasTinker();
+
+         const marco = document.getElementById("marcoRecuerdo");
+         const estado = document.getElementById("estadoPeleaTinker");
+
+         if (hpTinker <= 50 && hpTinker > 0) {
+            if (marco) marco.classList.add("fase-torcida");
+            if (estado) estado.textContent = "🚧 ¡Tinker Bell se puso TORCIDA y va más rápido!";
+         }
+
+         if (hpTinker <= 0) {
+            clearInterval(intervaloTinker);
+            const btn = document.getElementById("btnGolpeTinker");
+            if (btn) btn.style.display = "none";
+            if (marco) {
+               marco.classList.remove("fase-torcida");
+               marco.classList.add("victoria-planta");
+            }
+            if (estado) estado.textContent = "🌿 Plantita: 'El recuerdo ha sido cubierto... Nadie vio nada.'";
+         } else {
+            moverBotonTinker();
+         }
+      }
+
+      function moverBotonTinker() {
+         const arena = document.getElementById("arenaTinker");
+         const btn = document.getElementById("btnGolpeTinker");
+         if (!arena || !btn) return;
+
+         const maxX = Math.max(0, arena.clientWidth - btn.offsetWidth - 8);
+         const maxY = Math.max(0, arena.clientHeight - btn.offsetHeight - 8);
+
+         btn.style.left = Math.floor(Math.random() * maxX) + "px";
+         btn.style.top = Math.floor(Math.random() * maxY) + "px";
+      }
+
+      function actualizarBarrasTinker(){
+         const bTinker = document.getElementById("barraTinker");
+         const bPlanta = document.getElementById("barraPlanta");
+         const tTinker = document.getElementById("hpTinkerTxt");
+         const tPlanta = document.getElementById("hpPlantaTxt");
+
+         if (bTinker) {
+            bTinker.style.width = hpTinker + "%";
+            bTinker.style.background = hpTinker <= 50 ? "#ab47bc" : "#4caf50";
+         }
+         if (bPlanta) {
+            bPlanta.style.width = hpPlanta + "%";
+            bPlanta.style.background = hpPlanta <= 35 ? "#ef5350" : "#4caf50";
+         }
+         if (tTinker) tTinker.textContent = hpTinker;
+         if (tPlanta) tPlanta.textContent = hpPlanta;
+      }
+
+      function limpiarPeleaTinkerBell() {
+         clearInterval(intervaloTinker);
+         const zona = document.getElementById("zonaPeleaTinker");
+         const marco = document.getElementById("marcoRecuerdo");
+         if (zona) zona.style.display = "none";
+         if (marco) marco.classList.remove("victoria-planta", "fase-torcida");
+      }
+
+      function renderMiniFotos() {
+         const grid = document.getElementById("gridMiniFotos");
+         grid.innerHTML = "";
+         miniHistorias.forEach((item, idx) => {
+            const card = document.createElement("div");
+            card.className = "mini-card";
+            card.onclick = () => abrirMiniHistoria(idx);
+            const iconos = item.sprites.map(sp =>
+               `<svg class="sprite-pixel" width="46" height="46" viewBox="0 0 16 16"><use href="#${sp}"/></svg>`
+            ).join("");
+            card.innerHTML = `
+               <div class="mini-thumb">${iconos}</div>
+               <div class="mini-titulo">${item.titulo}</div>
+            `;
+            grid.appendChild(card);
+         });
+      }
+
+      function abrirMiniHistoria(idx) {
+         const item = miniHistorias[idx];
+         if (item.irAPelea) { ir("p4"); return; }
+         if (item.irATateti) { ir("p5"); return; }
+
+         ir("p3");
+         const musicaFondo = document.getElementById("musica");
+         let audioRecuerdo = document.getElementById("audioRecuerdo");
+         if (!audioRecuerdo) {
+            audioRecuerdo = document.createElement("audio");
+            audioRecuerdo.id = "audioRecuerdo";
+            audioRecuerdo.loop = true;
+            document.body.appendChild(audioRecuerdo);
+         }
+
+         audioRecuerdo.pause();
+         audioRecuerdo.currentTime = 0;
+
+         const cancionEspecial = item.audioBaile || item.audioRecuerdo;
+         if (cancionEspecial) {
+            if (musicaFondo) musicaFondo.pause();
+            audioRecuerdo.src = cancionEspecial;
+            audioRecuerdo.load();
+            audioRecuerdo.play().catch(err => console.log("Error audio", err));
+         } else if (musicaFondo && yaDesperto) {
+            musicaFondo.play().catch(() => {});
+         }
+
+
+         const elTitulo = document.getElementById("tituloHistoria");
+         if (elTitulo) elTitulo.innerText = item.titulo || "";
+
+         const escena = document.getElementById("escenaMini");
+         if (escena && Array.isArray(item.sprites)) {
+            escena.innerHTML = item.sprites.map(sp => {
+               const claseAnim = item.bailar ? "anim-bailar" : (sp.includes("ojos-cerrados") ? "anim-ojos-cerrados" : "anim-flot");
+               return `<svg class="sprite-pixel ${claseAnim}" width="80" height="80" viewBox="0 0 16 16"><use href="#${sp}"/></svg>`;
+            }).join("");
+         }
+
+         const img = document.getElementById("imgHistoria");
+         img.classList.remove("quemado");
+         if (item.foto) {
+            img.style.display = "block";
+            img.src = item.foto;
+
+            if (item.titulo.toLowerCase().includes("cuervo")) {
+                void img.offsetWidth;
+                img.classList.add("quemado");
+            }
+         } else {
+            img.style.display = "none";
+            img.removeAttribute("src");
+         }
+
+         const esTinker = item && String(item.titulo || "").toLowerCase().includes("tinker");
+         if (esTinker) {
+            iniciarPeleaTinkerBell();
+         } else {
+            limpiarPeleaTinkerBell();
+         }
+
+         const cont = document.getElementById("listaDialogos");
+         cont.innerHTML = item.dialogos.map(([quien, frase]) =>
+            `<div class="dialogo"><b>${quien}:</b> "${frase}"</div>`
+         ).join("");
+         
+         if (item.esTateti) {
+            cont.innerHTML += `<button onclick="ir('p5')">Jugar Tres en Raya 🎮</button>`;
+         }
+         if (item.esPelea) {
+            cont.innerHTML += `<button onclick="ir('p4')">Ir a la pelea ⚔️</button>`;
+         }
+      }
+
+      function resetPelea() {
+         golpes = 0;
+         document.getElementById("vidaCuervo").style.width = "100%";
+         document.getElementById("textoPelea").innerText = "Toca 5 veces.";
+         document.getElementById("finalPelea").style.display = "none";
+         const planta = document.getElementById("spritePeleaPlanta");
+         const cuervo = document.getElementById("spritePeleaCuervo");
+         if (planta) planta.classList.remove("anim-golpe-planta");
+         if (cuervo) cuervo.classList.add("anim-pelea");
+      }
+
+      function golpearCuervo() {
+         if (golpes >= 5) return;
+         golpes++;
+
+         const planta = document.getElementById("spritePeleaPlanta");
+         const cuervo = document.getElementById("spritePeleaCuervo");
+         if (planta) {
+            planta.classList.remove("anim-golpe-planta");
+            void planta.offsetWidth;
+            planta.classList.add("anim-golpe-planta");
+         }
+
+         document.getElementById("vidaCuervo").style.width = (100 - golpes * 20) + "%";
+         document.getElementById("textoPelea").innerText = `Golpes: ${golpes} / 5`;
+
+         if (golpes >= 5) {
+            if (cuervo) cuervo.classList.remove("anim-pelea");
+            document.getElementById("finalPelea").style.display = "block";
+         }
+      }
+
+      function svgFicha(tipo) {
+         const href = tipo === "p" ? "#sprite-planta" : "#sprite-cuervo";
+         return `<svg class="sprite-pixel" width="46" height="46" viewBox="0 0 16 16"><use href="${href}"/></svg>`;
+      }
+
+      function crearTablero() {
+         const t = document.getElementById("tablero");
+         t.innerHTML = "";
+         juego = ["", "", "", "", "", "", "", "", ""];
+         terminado = false;
+         turnojugador = true;
+         document.getElementById("turno").innerText = "Te toca a ti (plantita)";
+         document.getElementById("resultado").innerText = "";
+
+         for (let i = 0; i < 9; i++) {
+            const d = document.createElement("div");
+            d.className = "casilla";
+            d.onclick = () => jugar(i, d);
+            t.appendChild(d);
+         }
+      }
+
+      function elegirJugadaCuervo(){ 
+         const lineas = [
+            [0, 1, 2], [3, 4, 5], [6, 7, 8],
+            [0, 3, 6], [1, 4, 7], [2, 5, 8],
+            [0, 4, 8], [2, 4, 6]
+         ];
+
+         for (const [a, b, c] of lineas) {
+            const vals = [juego[a], juego[b], juego[c]];
+            if (vals.filter(v => v === "C").length === 2 && vals.includes("")) {
+               if (juego[a] === "") return a;
+               if (juego[b] === "") return b;
+               if (juego[c] === "") return c;
+            }
+         }
+
+         for(const[a, b, c] of lineas) {
+            const vals = [juego[a], juego[b], juego[c]];
+            if(vals.filter(v => v === "p").length === 2 && vals.includes("")) {
+               if (juego[a] === "") return a;
+               if (juego[b] === "") return b;
+               if (juego[c] === "") return c;
+            }
+         }
+
+         if(juego[4] === "") return 4;
+
+         const opuesta =[
+            [0, 8],
+            [8, 0],
+            [2, 6],
+            [6, 2]
+         ];
+         for (const [jug, op] of opuesta) {
+            if (juego[jug] === "p" && juego[op] === "" ) {
+               return op;
+            }
+         }
+
+         const esquinas = [0, 2, 6, 8].filter(idx => juego[idx] === "");
+         if(esquinas.length > 0) {
+            return esquinas[Math.floor(Math.random() * esquinas.length)];
+         }
+
+         const libres = juego.map((v, idx) => v === "" ? idx : null).filter(v => v !== null);
+         return libres.length > 0 ? libres[Math.floor(Math.random() * libres.length)] : null;
+      }
+
+      function jugar(i, div) { 
+         if (juego[i] !== "" || terminado || !turnojugador) return;
+         juego[i] = "p";
+         div.innerHTML = svgFicha("p");
+         turnojugador = false;
+         if (revisar()) return;
+
+         document.getElementById("turno").innerText = "Turno del cuervo dragón...";
+         setTimeout(() => {
+            const r = elegirJugadaCuervo();
+            if (r === null || r === undefined) return;
+            juego[r] = "C";
+            document.querySelectorAll(".casilla")[r].innerHTML = svgFicha("C");
+            if (!revisar()) {
+               turnojugador = true;
+               document.getElementById("turno").innerText = "Te toca a ti (plantita)";
+            }
+         }, 450);
+      }
+
+      function revisar() {
+         const lineas = [
+            [0,1,2],[3,4,5],[6,7,8],
+            [0,3,6],[1,4,7],[2,5,8],
+            [0,4,8],[2,4,6]
+         ];
+         for (const l of lineas) {
+            if (juego[l[0]] !== "" && juego[l[0]] === juego[l[1]] && juego[l[1]] === juego[l[2]]) {
+               terminado = true;
+               if (juego[l[0]] === "p") {
+                  document.getElementById("resultado").innerText =
+                  "¡Jajajajaja, en tu cara, amo! Le gané a tu amiga a la primera, ¡oh, yeah, yeah! Estaba hermoso Emanuel sin camisa, jajajajaj, era una broma.";
+               } else {
+                  document.getElementById("resultado").innerText =
+                  "¡Te ganó! Mira que hasta yo vi venir esa jugada desde la pantalla.";
+               }
+               return true;
+            }
+         }
+         if (!juego.includes("")) {
+            document.getElementById("resultado").innerText = "¡Empate amistoso! 🤝";
+            terminado = true;
+            return true;
+         }
+         return false;
+      }
+
+      function cerrarCortinaFinal() {
+         const cortina = document.getElementById("cortinaFinal");
+         cortina.classList.add("visible");
+         setTimeout(() => cortina.classList.add("cerrada"), 40);
+      }
+
+      function reiniciarTodo() {
+         const cortina = document.getElementById("cortinaFinal");
+         cortina.classList.remove("cerrada");
+         setTimeout(() => {
+            cortina.classList.remove("visible");
+            yaDesperto = false;
+            document.getElementById("usoInicialPlanta").setAttribute("href", "#sprite-planta-dormida");
+            document.getElementById("svgInicioPlanta").classList.remove("salto-despertar");
+            document.getElementById("svgInicioPlanta").classList.add("anim-ojos-cerrados");
+            document.getElementById("zzzIndicador").innerText = "Zzz...";
+            document.getElementById("tituloInicio").innerText = "Shhh... la plantita está dormida";
+            document.getElementById("textoInicio").innerText = "Toca la pantalla para despertarla y abrir tu carta de Navidad 🎄";
+            ir("p0");
+         }, 600);
+      }
+   </script>
+</body>
+</html>
