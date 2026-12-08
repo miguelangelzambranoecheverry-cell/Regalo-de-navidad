@@ -6,6 +6,9 @@
 <title>Carta de Navidad para Yuliana 🎄</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family: "Segoe UI",sans-serif;}
+html, body{
+    overflow-x: clip;
+}
 body{
     background:radial-gradient(circle at top,#1c2b4a, #0b1021);
     color: #fff;
@@ -13,7 +16,6 @@ body{
     display: flex;
     align-items: center;
     justify-content: center;
-    overflow-x: hidden;
     padding: 16px;
 }        
 
@@ -33,10 +35,18 @@ body{
     text-align: center;
     position: relative;
     z-index: 2;
+    -webkit-backdrop-filter: blur(6px);
     backdrop-filter: blur(6px);
 }
 
-.pantalla.activa{display: block;}
+.pantalla.activa{
+    display: block;
+    animation: entrarPantalla 0.35s ease;
+}
+@keyframes entrarPantalla{
+    from{opacity: 0; transform: translateY(8px);}
+    to{opacity: 1; transform: translateY(0);}
+}
 
 h1{color:#ffe082; font-size: 1.6rem;margin-bottom:8px;}
 p{color:#e0e6ed;line-height: 1.5;margin: 8px 0;}
@@ -50,27 +60,99 @@ button{
     font-size: 15px;
     font-weight: bold;
     cursor:pointer;
-    transition: transform .15s ease;
+    transition: transform .15s ease, filter .15s ease;
     margin: 4px;
 }
-button:hover{transform: translateY(-2px);}
+button:hover{
+    transform: translateY(-2px);
+    filter: brightness(1.05);
+}
+button:active{
+    transform: translateY(0) scale(0.98);
+}
 .btn-sec{background: rgba(255,255,255,0.16);color: #fff;}
+
+.barra-top-audio{
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    z-index: 30;
+}
+.btn-audio{
+    background: rgba(15, 23, 42, 0.85);
+    color: #ffe082;
+    border: 1.5px solid rgba(255, 224, 130, 0.5);
+    padding: 7px 12px;
+    font-size: 13px;
+    border-radius: 999px;
+    margin: 0;
+}
+
+.progreso-recuerdos{
+    display: inline-block;
+    background: rgba(255, 224, 130, 0.14);
+    border: 1px solid rgba(255, 224, 130, 0.4);
+    color: #ffe082;
+    font-size: 13px;
+    font-weight: bold;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+}
+
+.destellos-wrap{
+    position: relative;
+    display: inline-block;
+}
+.destello{
+    position: absolute;
+    font-size: 18px;
+    pointer-events: none;
+    animation: estallarDestello 0.95s ease-out forwards;
+    z-index: 15;
+}
+@keyframes estallarDestello{
+    0%{
+        opacity: 0;
+        transform: translate(0, 0) scale(0.4) rotate(0deg);
+    }
+    25%{
+        opacity: 1;
+    }
+    100%{
+        opacity: 0;
+        transform: translate(var(--dx, 24px), var(--dy, -28px)) scale(1.25) rotate(140deg);
+    }
+}
 
 /* Nieve navideña pulida */
 .copo{
     position: fixed;
-    top: -24px;
+    top: -30px;
     color: #fff;
     animation: caer linear infinite;
     z-index: 1;
     pointer-events: none;
     user-select: none;
-    text-shadow: 0 0 6px rgba(255,255,255,0.6);
+    text-shadow: 0 0 8px rgba(255,255,255,0.65);
+    will-change: transform;
 }
 @keyframes caer{
-    0%{transform: translateY(-24px) translateX(0px) rotate(0deg);}
-    50%{transform: translateY(55vh) translateX(14px) rotate(180deg);}
-    100%{transform: translateY(112vh) translateX(-10px) rotate(360deg);}
+    0%{
+        transform: translate3d(0, -30px, 0) rotate(0deg);
+    }
+    25%{
+        transform: translate3d(12px, 28vh, 0) rotate(90deg);
+    }
+    50%{
+        transform: translate3d(-8px, 55vh, 0) rotate(180deg);
+    }
+    75%{
+        transform: translate3d(16px, 82vh, 0) rotate(270deg);
+    }
+    100%{
+        transform: translate3d(0, 112vh, 0) rotate(360deg);
+    }
 }
 
 .zzz{
@@ -88,9 +170,18 @@ button:hover{transform: translateY(-2px);}
 .salto-despertar{
     animation: saltoAlegria .48s ease 2;
 }
+.salto-alegre{
+    animation: reboteAlegreSuave 1.1s ease-in-out infinite;
+    transform-origin: center bottom;
+    will-change: transform;
+}
 @keyframes saltoAlegria{
     0%,100%{transform: translateY(0) scale(1)}
     50%{transform: translateY(-18px) scale(1.12);}
+}
+@keyframes reboteAlegreSuave{
+    0%,100%{transform: translate3d(0, 0, 0) scale(1, 1);}
+    50%{transform: translate3d(0, -8px, 0) scale(1.04, 0.97);}
 }
 
 /* Flor de 5 pétalos */
@@ -153,11 +244,17 @@ button:hover{transform: translateY(-2px);}
 }
 
 .mini-card{
+   position: relative;
    background: rgba(15,23,42,0.9);
    border:2px solid rgba(255,224,130,0.45);
    border-radius: 10px;
    padding: 10px;
    cursor:pointer;
+   transition: transform .18s ease, border-color .18s ease;
+}
+
+.mini-card.visto{
+   border-color: rgba(76, 175, 80, 0.75);
 }
 
 .mini-card:hover{border-color: #ffd54f;transform: translateY(-3px)}
@@ -191,12 +288,12 @@ button:hover{transform: translateY(-2px);}
 
 .marco-recuerdo .foto-recuerdo {
     margin: 0;
-    transition: opacity 0.9s ease, filter 0.9s ease;
+    transition: opacity 0.75s ease, filter 0.75s ease;
 }
 
 .marco-recuerdo.victoria-planta .foto-recuerdo {
-    opacity: 0;
-    filter: brightness(0.3) blur(2px);
+    opacity: 0.15;
+    filter: brightness(0.45) blur(1px);
 }
 
 .marco-recuerdo::after {
@@ -213,7 +310,8 @@ button:hover{transform: translateY(-2px);}
 }
 
 .marco-recuerdo.victoria-planta::after {
-    animation: caerMantaBlanca 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation: caerMantaBlanca 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    will-change: transform, opacity;
 }
 
 @keyframes caerMantaBlanca {
@@ -222,16 +320,31 @@ button:hover{transform: translateY(-2px);}
     100% {opacity: 1; transform: translateY(0%);}
 }
 
-@keyframes temblorTorcido {
-    0% {transform: translate(0, 0) rotate(0deg); filter: hue-rotate(0deg) contrast(1.2);}
-    25% {transform: translate(-3px, 2px) rotate(-3deg); filter: hue-rotate(90deg) contrast(1.5);}
-    50% {transform: translate(-3px, -2px) rotate(-3deg); filter: hue-rotate(180deg) contrast(1.5);}
-    75% {transform: translate(-2px, -2px) rotate(-2deg); filter: hue-rotate(270deg) contrast(1.4);}
-    100% {transform: translate(0, 0) rotate(0deg); filter: hue-rotate(360deg) contrast(1.2);}
+.marco-recuerdo.fase-torcida {
+    animation: temblorTorcido 0.28s steps(2, end) infinite;
 }
 
 .marco-recuerdo.fase-torcida .foto-recuerdo {
-    animation: temblorTorcido 0.35s infinite;
+    filter: hue-rotate(140deg) contrast(1.35) saturate(1.25);
+    will-change: transform, filter;
+}
+
+@keyframes temblorTorcido {
+    0% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+    25% {
+        transform: translate(-3px, 2px) rotate(-2.5deg);
+    }
+    50% {
+        transform: translate(3px, -2px) rotate(2.5deg);
+    }
+    75% {
+        transform: translate(-2px, -1px) rotate(-1.5deg);
+    }
+    100% {
+        transform: translate(0, 0) rotate(0deg);
+    }
 }
 
 @keyframes quemarYCarbonizar {
@@ -242,16 +355,16 @@ button:hover{transform: translateY(-2px);}
         transform: scale(1);
     }
     35% {
-        filter: brightness(1.3) contrast(1.2) sepia(0.4);
-        box-shadow: 0 -6px 22px #ffd54f, 0 0 32px #ff3d00;
-        background-color: #ff3d00;
-        transform: translate(-1px, -2px) scale(1.03);
+        filter: brightness(1.25) contrast(1.15) sepia(0.45);
+        box-shadow: 0 -4px 20px #ffd54f, 0 0 28px #ff3d00;
+        border-color: #ff5722;
+        transform: scale(1.02);
     }
     70% {
-        filter: brightness(0.75) contrast(1.3) sepia(0.7);
-        box-shadow: 0 -4px 16px #ff6d00, 0 0 24px #b71c1c;
+        filter: brightness(0.75) contrast(1.25) sepia(0.75);
+        box-shadow: 0 -2px 14px #ff6d00, 0 0 20px #b71c1c;
         border-color: #bf360c;
-        transform: translate(1px, -1px) scale(0.99);
+        transform: scale(0.99);
     }
     100% {
         filter: brightness(0.45) contrast(1.35) sepia(0.85) grayscale(0.45);
@@ -263,6 +376,7 @@ button:hover{transform: translateY(-2px);}
 
 .foto-recuerdo.quemado {
     animation: quemarYCarbonizar 3.5s ease-in-out forwards;
+    will-change: transform, filter, box-shadow;
 }
 
 /* Escenario pixel art y diálogos */
@@ -278,26 +392,26 @@ button:hover{transform: translateY(-2px);}
    padding: 14px;
    margin-bottom: 14px;
 }
-.anim-flotar{animation: flotar 1.8s ease-in-out infinite;}
+.anim-flotar{animation: flotar 1.8s ease-in-out infinite;will-change: transform;}
 @keyframes flotar{0%,100%{transform: translateY(0)}50%{transform: translateY(-7px)}}
 
-.anim-ojos-cerrados{animation: respirarCerrado 2.2s ease-in-out infinite;}
+.anim-ojos-cerrados{animation: respirarCerrado 2.2s ease-in-out infinite;will-change: transform;}
 @keyframes respirarCerrado{
     0%,100%{transform: scaleY(0.96) translateY(0);}
     50%{transform: scaleY(1) translateY(-3px);}
 }
 
-.anim-pelea{animation: temblor .28s infinite;}
+.anim-pelea{animation: temblor .28s infinite;will-change: transform;}
 @keyframes temblor{0%,100%{transform: translateX(0)}50%{transform: translateX(6px)}}
 
-.anim-golpe-planta{animation: embestidaPlanta .38s ease;}
+.anim-golpe-planta{animation: embestidaPlanta .38s ease;will-change: transform;}
 @keyframes embestidaPlanta{
     0%{transform: translateX(0) scale(1);}
     45%{transform: translateX(18px) scale(1.08);}
     100%{transform: translateX(0) scale(1);}
 }
 
-.anim-abrazo{animation: abrazo .95s ease-in-out infinite;}
+.anim-abrazo{animation: abrazo .95s ease-in-out infinite;will-change: transform;}
 @keyframes abrazo{0%,100%{transform: scale(1)}50%{transform: scale(1.08)}}
 
 .dialogo{
@@ -308,6 +422,11 @@ button:hover{transform: translateY(-2px);}
    text-align: left;
    margin-bottom: 12px;
    box-shadow: 0 5px 0 rgba(0,0,0,0.45);
+   animation: aparecerDialogo 0.25s ease;
+}
+@keyframes aparecerDialogo{
+   from{opacity: 0; transform: translateY(6px);}
+   to{opacity: 1; transform: translateY(0);}
 }
 .dialogo b{
    font-family: 'Courier New', Courier, monospace;
@@ -325,6 +444,17 @@ button:hover{transform: translateY(-2px);}
    height: 78px;
    display: flex;align-items: center;justify-content: center;
    border-radius: 10px;cursor: pointer;
+   transition: transform .14s ease, background .14s ease, border-color .2s ease;
+}
+.casilla:hover{
+   background: rgba(255,255,255,0.2);
+   transform: scale(1.03);
+}
+.casilla.ganadora{
+   background: rgba(76, 175, 80, 0.28);
+   border-color: #69f0ae;
+   box-shadow: 0 0 14px rgba(105, 240, 174, 0.55);
+   transform: scale(1.04);
 }
 .controles-fila{display: flex;gap:10px;justify-content: center;flex-wrap:wrap;margin-top: 10px;}
 
@@ -338,7 +468,8 @@ button:hover{transform: translateY(-2px);}
 .panel-cortina{
    position: absolute;top: 0;bottom: 0;width: 50%;
    background: linear-gradient(90deg,#7f0000,#c62828,#8e0000);
-   transition: transform 1.1s ease-in-out;
+   transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1);
+   will-change: transform;
 }
 
 .panel-cortina.izquierda{left: 0;transform: translateX(-100%);}
@@ -347,10 +478,15 @@ button:hover{transform: translateY(-2px);}
 .cortina.cerrada .panel-cortina.derecha{transform: translateX(0)}
 .texto-fin{
    position: relative;z-index: 2;text-align: center;
-   opacity: 0;transition:opacity .8s ease .9s;
+   opacity: 0;
+   transform: translateY(12px);
+   transition: opacity .85s ease .95s, transform .85s cubic-bezier(0.22, 1, 0.36, 1) .95s;
 }
 
-.cortina.cerrada .texto-fin{opacity: 1;}
+.cortina.cerrada .texto-fin{
+   opacity: 1;
+   transform: translateY(0);
+}
 .texto-fin h2{font-size: 2rem;color: #ffe082;margin-bottom: 8px;}
 .texto-fin p{font-size: 2.4rem;font-weight:bold;letter-spacing: 6px;margin-bottom: 16px;}
 
@@ -388,7 +524,7 @@ button:hover{transform: translateY(-2px);}
 .arena-tinker {
    position: relative;
    width: 100%;
-   height: 130px;
+   height: 136px;
    margin-top: 10px;
    border: 2px dashed #ffd54f;
    border-radius: 10px;
@@ -400,6 +536,7 @@ button:hover{transform: translateY(-2px);}
    position: absolute;
    left: 20px;
    top: 20px;
+   min-height: 38px;
    padding: 8px 14px;
    border: none;
    border-radius: 8px;
@@ -407,32 +544,109 @@ button:hover{transform: translateY(-2px);}
    color: #111;
    font-weight: bold;
    cursor: pointer;
-   transition: top 0.18s ease, left 0.18s ease;
+   touch-action: manipulation;
+   transition: top 0.16s ease, left 0.16s ease, transform 0.12s ease;
+}
+
+.btn-atacar-tinker.golpe-dado {
+   transform: scale(0.92);
 }
 
 .anim-bailar {
-   animation: bailarPlanta 0.55s ease-in-out infinite;
+   animation: bailarPlanta 0.9s ease-in-out infinite;
    transform-origin: center bottom;
+   will-change: transform;
 }
 
 @keyframes bailarPlanta {
-   0%, 100% { transform: translateY(0) rotate(0deg) scale(1);}
-   25% {transform: translateY(-6px) rotate(-8deg) scale(1.05);}
-   75% {transform: translateY(-6px) rotate(-8deg) scale(1.05);}
+   0%, 100% {
+       transform: translate3d(0, 0, 0) rotate(0deg) scale(1, 1);
+   }
+   20% {
+       transform: translate3d(-4px, -6px, 0) rotate(-7deg) scale(1.04, 0.97);
+   }
+   40% {
+       transform: translate3d(0, 0, 0) rotate(0deg) scale(0.98, 1.03);
+   }
+   60% {
+       transform: translate3d(4px, -6px, 0) rotate(7deg) scale(1.04, 0.97);
+   }
+   80% {
+       transform: translate3d(0, -2px, 0) rotate(0deg) scale(1.01, 1);
+   }
 }
 
+.dialogo-intro {
+   position: static;
+   transform: none;
+   width: 100%;
+   max-width: 340px;
+   margin: 14px auto 0;
+   background: rgba(15, 23, 42, 0.9);
+   border: 2px solid #facc15;
+   border-radius: 14px;
+   padding: 10px 14px;
+   color: #ffffff;
+   z-index: 20;
+   cursor: pointer;
+   font-size: 0.85rem;
+}
+
+.nombre-hablante {
+   display: inline-block;
+   font-weight: bold;
+   color: #facc15;
+   font-size: 0.85rem;
+   margin-bottom: 4px;
+}
+
+.indicador-clic {
+   display: block;
+   text-align: right;
+   font-size: 0.75rem;
+   opacity: 0.75;
+   margin-top: 6px;
+}
+
+@keyframes reboteSuave {
+   0% { transform: translateY(8px); opacity: 0.4; }
+   100% { transform: translateY(0); opacity: 1; }
+}
+
+.pulso-planta {
+   animation: brilloPlanta 1.2s infinite ease-in-out;
+}
+
+@keyframes brilloPlanta {
+   0%, 100% { filter: drop-shadow(0 0 4px #4ade80);}
+   50% {filter: drop-shadow(0 0 16px #4ade80);}
+}
+
+@media (prefers-reduced-motion: reduce) {
+   *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+   }
+}
 </style>
 </head>
 <body>
 
-   <div class="copo" style="left: 8%;font-size: 15px;opacity: 0.7;animation-duration: 7s;animation-delay: -1s;">❄</div>
-   <div class="copo" style="left: 18%;font-size: 20px;opacity: 0.9;animation-duration: 9s;animation-delay: -4s;">❄</div>
-   <div class="copo" style="left: 29%;font-size: 13px;opacity: 0.65;animation-duration: 6.5s;animation-delay: -2s;">❄</div>
-   <div class="copo" style="left: 41%;font-size: 19px;opacity: 0.85;animation-duration: 8.5s;animation-delay: -5s;">❄</div>
-   <div class="copo" style="left: 54%;font-size: 16px;opacity: 0.75;animation-duration: 7.5s;animation-delay: -3s;">❄</div>
-   <div class="copo" style="left: 67%;font-size: 21px;opacity: 0.9;animation-duration: 10s;animation-delay: -6s;">❄</div>
-   <div class="copo" style="left: 79%;font-size: 14px;opacity: 0.7;animation-duration: 6.8s;animation-delay: -1.5s;">❄</div>
-   <div class="copo" style="left: 91%;font-size: 18px;opacity: 0.85;animation-duration: 8.2s;animation-delay: -3.5s;">❄</div>
+   <div class="barra-top-audio">
+      <button id="btnToggleAudio" type="button" class="btn-audio" onclick="alternarMusica()">🔊 Música: ON</button>
+   </div>
+
+   <div class="copo" style="left: 5%;font-size: 14px;opacity: 0.65;animation-duration: 7.2s;animation-delay: -2s;">❄</div>
+   <div class="copo" style="left: 13%;font-size: 19px;opacity: 0.9;animation-duration: 9.4s;animation-delay: -5s;">❄</div>
+   <div class="copo" style="left: 22%;font-size: 12px;opacity: 0.6;animation-duration: 6.4s;animation-delay: -1.2s;">❄</div>
+   <div class="copo" style="left: 33%;font-size: 18px;opacity: 0.85;animation-duration: 8.6s;animation-delay: -4.3s;">❄</div>
+   <div class="copo" style="left: 45%;font-size: 15px;opacity: 0.75;animation-duration: 7.8s;animation-delay: -3.1s;">❄</div>
+   <div class="copo" style="left: 58%;font-size: 21px;opacity: 0.9;animation-duration: 10.2s;animation-delay: -6.5s;">❄</div>
+   <div class="copo" style="left: 69%;font-size: 13px;opacity: 0.7;animation-duration: 6.9s;animation-delay: -2.7s;">❄</div>
+   <div class="copo" style="left: 78%;font-size: 17px;opacity: 0.8;animation-duration: 8.1s;animation-delay: -4.8s;">❄</div>
+   <div class="copo" style="left: 87%;font-size: 20px;opacity: 0.88;animation-duration: 9.1s;animation-delay: -1.8s;">❄</div>
+   <div class="copo" style="left: 95%;font-size: 14px;opacity: 0.68;animation-duration: 7.5s;animation-delay: -5.4s;">❄</div>
 
    <audio id="musica" loop>
       <source src="jingle-bell.m4a">
@@ -458,7 +672,7 @@ button:hover{transform: translateY(-2px);}
             <rect x="7" y="8" width="2" height="4" fill="#2ecc71"/>
             <rect x="4" y="6" width="3" height="3" fill="#4cd964"/>
             <rect x="9" y="6" width="3" height="3" fill="#4cd964"/>
-            <rect x="6" y="4" width="4" height="4" fill="#2ecc71"/>
+            <rect x="6" y="4" width="4" height="4" fill="#27ae60"/>
             <rect x="7" y="6" width="1" height="1" fill="#111"/>
             <rect x="9" y="6" width="1" height="1" fill="#111"/>
          </g>
@@ -505,13 +719,19 @@ button:hover{transform: translateY(-2px);}
    </svg>
 
    <!-- 0: PLANTA DORMIDA -->
-   <section id="p0" class="pantalla activa" onclick="despertarPlanta()" style="cursor: pointer;">
+   <section id="p0" class="pantalla activa">
       <div id="zzzIndicador" class="zzz">Zzz...</div>
-      <svg id="svgInicioPlanta" class="sprite-pixel anim-ojos-cerrados" width="104" height="104" viewBox="0 0 16 16">
-         <use id="usoInicialPlanta" href="#sprite-planta-dormida"/>
-      </svg>
-      <h1 id="tituloInicio">Shhh... la plantita está dormida</h1>
-      <p id="textoInicio">Toca la pantalla para despertarla y abrir tu carta de Navidad 🎄</p>
+      <div id="destellosInicio" class="destellos-wrap">
+         <svg id="svgInicioPlanta" class="sprite-pixel anim-ojos-cerrados" width="104" height="104" viewBox="0 0 16 16" onclick="intentarDespertarPlanta()" style="cursor: pointer;">
+            <use id="usoInicialPlanta" href="#sprite-planta-dormida"/>
+         </svg>
+      </div>
+
+      <div id="caja-narrador" class="dialogo-intro" onclick="avanzarIntro()">
+         <span class="nombre-hablante">Narrador</span>
+         <p id="texto-narrador"></p>
+         <span class="indicador-clic">Toca para continuar ➡</span>
+      </div>
    </section>
 
    <!-- 1: FLOR CON 5 PÉTALOS -->
@@ -534,6 +754,7 @@ button:hover{transform: translateY(-2px);}
    <!-- 2: PÉTALO 1 CON MINI FOTOS -->
    <section id="p2" class="pantalla">
       <h1>✨ Pétalo 1: Mini Fotos de Recuerdos ✨</h1>
+      <div id="contadorRecuerdos" class="progreso-recuerdos">Recuerdos vistos: 0 / 9</div>
       <p>Toca cada mini foto para vivir la mini historia con la plantita.</p>
       
       <div id="gridMiniFotos" class="grid-fotos"></div>
@@ -569,6 +790,9 @@ button:hover{transform: translateY(-2px);}
          <div id="arenaTinker" class="arena-tinker">
             <button id="btnGolpeTinker" class="btn-atacar-tinker" onclick="golpearTinkerBell()">
                🌿 ¡Latigazo de raíz!
+            </button>
+            <button id="btnReintentarTinker" type="button" onclick="iniciarPeleaTinkerBell()" style="display: none; margin-top: 42px;">
+               Reintentar pelea 🔄
             </button>
          </div>
       </div>
@@ -649,17 +873,8 @@ button:hover{transform: translateY(-2px);}
    <script>
       const miniHistorias = [
          {
-            titulo: "Nuestra plantita 💚",
-            foto: "foto.jpg",
-            sprites: ["sprite-planta"],
-            dialogos: [
-               ["🌿 Plantita", "¡Hola Yuliana! Ya desperté y soy la protagonista de tu carta de Navidad."],
-               ["🌿 Plantita", "Cada mini foto de este primer pétalo guarda un recuerdo especial contigo."]
-            ]
-         },
-         {
             titulo: "Videos repetidos y el baile 🕺",
-            foto: "",
+            foto: "video repetido.jpg",
             audioBaile: "baile.m4a",
             bailar: true,
             sprites: ["sprite-planta"],
@@ -671,7 +886,7 @@ button:hover{transform: translateY(-2px);}
          },
          {
             titulo: "Tres en raya (9 de diciembre) 🎮",
-            foto: "",
+            foto: "tres en rayas.jpg",
             sprites: ["sprite-planta", "sprite-cuervo"],
             irATateti: false,
             esTateti: true,
@@ -705,7 +920,7 @@ button:hover{transform: translateY(-2px);}
          },
          {
             titulo: "Foto de perfil en pareja 🎀",
-            foto: "",
+            foto: "foto compartidad.jpg",
             sprites: ["sprite-planta"],
             dialogos: [
                ["Recuerdo", "Esta foto fue una sorpresa porque no pensé compartir con alguien esta foto de anime; primera vez con una amiga, se sintió chévere aunque morías de pena."],
@@ -724,7 +939,7 @@ button:hover{transform: translateY(-2px);}
          },
          {
             titulo: "Regalo del Día de la Mujer 🎁",
-            foto: "",
+            foto: "dia de la mujer.jpg",
             sprites: ["sprite-planta-navidad"],
             dialogos: [
                ["Recuerdo", "El regalo del Día de la Mujer que te hice; ahora que veo el video me da risa recordarlo porque no sé qué hice ahí."],
@@ -734,7 +949,7 @@ button:hover{transform: translateY(-2px);}
          },
          {
             titulo: "Primera vez en IG con música y foto 🎵",
-            foto: "",
+            foto: "foto ig.jpg",
             sprites: ["sprite-planta-ojos-cerrados"],
             dialogos: [
                ["Recuerdo", "La primera vez que publiqué algo en IG con mi foto y música contigo fue por un video que viste, y ahí se notó que editar no era mi fuerte."],
@@ -754,36 +969,268 @@ button:hover{transform: translateY(-2px);}
          }
       ];
 
+      const guionIntro = [
+         "Bienvenida, Yuliana, a la carta de Navidad... bueno, esto ya no debería llamarse carta.",
+         "¿Cómo sé tu nombre? Pues tu amigo me estuvo hablando de ti, jajaja. No me creas.",
+         "Sé que soy un narrador que está programado para decirte esto.",
+         "No te entretengo más...",
+         "Solo púlsale a esa planta que está dormida: se levantará y ella es la que te acompañará en esta aventura."
+      ];
+
+      let turnoIntro = 0;
+      let introTerminada = false;
+      let musicaSilenciada = false;
+      const recuerdosVistos = new Set();
+
+      function actualizarBotonAudio() {
+         const btn = document.getElementById("btnToggleAudio");
+         if (!btn) return;
+         btn.textContent = musicaSilenciada ? "🔇 Música: OFF" : "🔊 Música: ON";
+      }
+
+      function alternarMusica() {
+         musicaSilenciada = !musicaSilenciada;
+         const fondo = document.getElementById("musica");
+         const recuerdo = document.getElementById("audioRecuerdo");
+
+         if (musicaSilenciada) {
+            if (fondo) fondo.pause();
+            if (recuerdo) recuerdo.pause();
+         } else {
+            if (recuerdo && recuerdo.src && document.getElementById("p3")?.classList.contains("activa")) {
+               recuerdo.play().catch(() => {});
+            } else if (fondo && yaDesperto) {
+               fondo.play().catch(() => {});
+            }
+         }
+         actualizarBotonAudio();
+      }
+
+      function lanzarDestellos(contenedorId, cantidad = 7) {
+         const wrap = document.getElementById(contenedorId);
+         if (!wrap) return;
+         const simbolos = ["✨", "✦", "🌟", "❄"];
+         for (let i = 0; i < cantidad; i++) {
+            const span = document.createElement("span");
+            span.className = "destello";
+            span.textContent = simbolos[i % simbolos.length];
+            const angulo = (Math.PI * 2 * i) / cantidad;
+            const dist = 28 + Math.floor(Math.random() * 18);
+            span.style.left = "50%";
+            span.style.top = "45%";
+            span.style.setProperty("--dx", `${Math.round(Math.cos(angulo) * dist)}px`);
+            span.style.setProperty("--dy", `${Math.round(Math.sin(angulo) * dist)}px`);
+            wrap.appendChild(span);
+            setTimeout(() => span.remove(), 1000);
+         }
+      }
+
+      function mostrarTurnoIntro() {
+         const textoEl = document.getElementById("texto-narrador");
+         const cajaEl = document.getElementById("caja-narrador");
+         const plantaSvg = document.getElementById("svgInicioPlanta");
+
+         if (!textoEl || !cajaEl) return;
+
+         textoEl.innerText = guionIntro[turnoIntro];
+
+         cajaEl.style.animation = "none";
+         void cajaEl.offsetWidth;
+         cajaEl.style.animation = "reboteSuave 0.35s ease";
+
+         if (turnoIntro === guionIntro.length - 1) {
+            introTerminada = true;
+            if (plantaSvg) plantaSvg.classList.add("pulso-planta");
+         }
+      }
+
+      function avanzarIntro() {
+         if (turnoIntro < guionIntro.length - 1) {
+            turnoIntro++;
+            mostrarTurnoIntro();
+         }
+      }
+
+      function intentarDespertarPlanta() {
+         if (!introTerminada) {
+            avanzarIntro();
+            return;
+         }
+         despertarPlanta();
+      }
+
+      mostrarTurnoIntro();
 
       let yaDesperto = false, golpes = 0, juego = [], turnojugador = true, terminado = false;
+      let tokenBienvenida = 0;
+      let saltarEscrituraActual = false;
+
+      const guionPetalo1 = [
+         {
+            quien: "🌿 Plantita",
+            sprite: "#sprite-planta",
+            texto: "¡Hola, hola! Eres Yuliana, ¿verdad? ¡Qué alegría verte! Como te dijo el narrador, yo seré quien te guíe en esta mini aventura."
+         },
+         {
+            quien: "🌿 Plantita",
+            sprite: "#sprite-planta",
+            texto: "Antes de empezar, te cuento cómo funciona: primero verás cada recuerdo con lo que sintió mi amo, y luego apareceré yo contando un chiste. ¡Como soy todo un humorista, haré muy especial esta carta!"
+         },
+         {
+            quien: "Narrador",
+            sprite: "#sprite-planta",
+            texto: "Sí, claro... quien la hace especial es el desarrollador. A ti te programaron para decir eso, porque en la vida real no harías nada de alegría, jajajaja."
+         },
+         {
+            quien: "🌿 Plantita",
+            sprite: "#sprite-planta-ojos-cerrados",
+            texto: "¡Ayy! Pues al menos a mí me crearon para celebrar este día especial y el inicio de esta amistad. ¡En cambio a ti solo te pusieron de relleno, yo tengo más protagonismo que tú!"
+         },
+         {
+            quien: "Narrador",
+            sprite: "#sprite-planta-ojos-cerrados",
+            texto: "¿No que supuestamente eras un personaje alegre? Porque te veo todo lo contrario a amable... Además, se te está olvidando que tenemos una invitada."
+         },
+         {
+            quien: "🌿 Plantita",
+            sprite: "#sprite-planta",
+            texto: "Bueno, bueno... sigamos, ¡vamos, vamos con las aventuras, jejeje!"
+         }
+      ];
+
+      function pausar(ms) {
+         if (saltarEscrituraActual) return Promise.resolve();
+         return new Promise(resolve => setTimeout(resolve, ms));
+      }
+
+      function escribirLinea(elemento, texto, token, velocidad = 38) {
+         return new Promise(resolve => {
+            elemento.textContent = "";
+            let i = 0;
+
+            const timer = setInterval(() => {
+               if (token !== tokenBienvenida) {
+                  clearInterval(timer);
+                  resolve(false);
+                  return;
+               }
+               if (saltarEscrituraActual) {
+                  elemento.textContent = texto;
+                  clearInterval(timer);
+                  resolve(true);
+                  return;
+               }
+               elemento.textContent += texto.charAt(i);
+               i++;
+               if (i >= texto.length) {
+                  clearInterval(timer);
+                  resolve(true);
+               }
+            }, velocidad);
+         });
+      }
+
+      async function abrirPetalo1() {
+         ir("p3");
+         limpiarPeleaTinkerBell();
+         tokenBienvenida++;
+         saltarEscrituraActual = false;
+         const tokenActual = tokenBienvenida;
+
+         const elTitulo = document.getElementById("tituloHistoria");
+         if (elTitulo) elTitulo.innerText = "Bienvenida al Pétalo 1 🌿";
+
+         const escena = document.getElementById("escenaMini");
+         if (escena) {
+            escena.innerHTML = `<svg id="svgPlantaBienvenida" class="sprite-pixel salto-alegre" width="92" height="92" viewBox="0 0 16 16"><use id="usoPlantaBienvenida" href="#sprite-planta"/></svg>`;
+         }
+
+         const img = document.getElementById("imgHistoria");
+         if (img) {
+            img.style.display = "none";
+            img.removeAttribute("src");
+         }
+
+         const cont = document.getElementById("listaDialogos");
+         if (!cont) return;
+
+         cont.innerHTML = `
+            <div class="controles-fila" style="margin-bottom: 12px;">
+               <button type="button" class="btn-sec" onclick="saltarEscrituraActual = true;">Mostrar todo rápido ⚡</button>
+               <button type="button" onclick="ir('p2')">Ir directo a mini fotos ✨</button>
+            </div>
+            <div id="bloqueBienvenida" class="bienvenida-centro"></div>
+         `;
+         const bloque = document.getElementById("bloqueBienvenida");
+         const usoSprite = document.getElementById("usoPlantaBienvenida");
+         const svgPlanta = document.getElementById("svgPlantaBienvenida");
+
+         for (let i = 0; i < guionPetalo1.length; i++) {
+            if (tokenActual !== tokenBienvenida) return;
+            const paso = guionPetalo1[i];
+
+            if (usoSprite) usoSprite.setAttribute("href", paso.sprite);
+            if (svgPlanta) {
+               if (paso.sprite === "#sprite-planta-ojos-cerrados") {
+                  svgPlanta.classList.remove("salto-alegre");
+               } else {
+                  svgPlanta.classList.add("salto-alegre");
+               }
+            }
+
+            const caja = document.createElement("div");
+            caja.className = "dialogo";
+            caja.innerHTML = `<b>${paso.quien}:</b> "<span class="txt-paso"></span>"`;
+            bloque.appendChild(caja);
+
+            const spanTxt = caja.querySelector(".txt-paso");
+            const termino = await escribirLinea(spanTxt, paso.texto, tokenActual, 38);
+            if (!termino) return;
+
+            await pausar(550);
+         }
+
+         if (tokenActual !== tokenBienvenida) return;
+
+         const btn = document.createElement("button");
+         btn.textContent = "Ver las mini fotos ✨";
+         btn.onclick = () => ir("p2");
+         bloque.appendChild(btn);
+      }
 
       function despertarPlanta() {
          if (yaDesperto) return;
          yaDesperto = true;
 
          const audio = document.getElementById("musica");
-         if (audio) audio.play().catch(() => {});
+         if (audio && !musicaSilenciada) audio.play().catch(() => {});
+
+         const cajaIntro = document.getElementById("caja-narrador");
+         const plantaSvg = document.getElementById("svgInicioPlanta");
+         if (cajaIntro) cajaIntro.style.display = "none";
+         if (plantaSvg) plantaSvg.classList.remove("pulso-planta");
 
          document.getElementById("usoInicialPlanta").setAttribute("href", "#sprite-planta");
          document.getElementById("svgInicioPlanta").classList.remove("anim-ojos-cerrados");
          document.getElementById("svgInicioPlanta").classList.add("salto-despertar");
          document.getElementById("zzzIndicador").innerText = "✨ ¡Aaaah! ✨";
-         document.getElementById("tituloInicio").innerText = "¡Ya desperté, Yuliana! 💚";
-         document.getElementById("textoInicio").innerText = "Abriendo nuestra flor de recuerdos...";
+         lanzarDestellos("destellosInicio", 8);
 
          setTimeout(() => {
-            ir('p1');
+            ir("p1");
          }, 1500);
       }
 
       function ir(id) {
+         tokenBienvenida++;
+         saltarEscrituraActual = false;
          const audioRecuerdo = document.getElementById("audioRecuerdo");
          if (audioRecuerdo) {
             audioRecuerdo.pause();
             audioRecuerdo.currentTime = 0;
          }
          const musicaFondo = document.getElementById("musica");
-         if (musicaFondo && yaDesperto && musicaFondo.paused) {
+         if (musicaFondo && yaDesperto && !musicaSilenciada && musicaFondo.paused) {
             musicaFondo.play().catch(() => {});
          }
          limpiarPeleaTinkerBell();
@@ -797,10 +1244,6 @@ button:hover{transform: translateY(-2px);}
       function avisoCerrado(num) {
          document.getElementById("subtituloFlor").innerText =
             `El Pétalo ${num} está cerrado y vacío, esperando futuros recuerdos.`;
-      }
-
-      function abrirPetalo1() {
-         ir("p2");
       }
 
       let hpTinker = 100;
@@ -817,10 +1260,16 @@ button:hover{transform: translateY(-2px);}
 
          const zona = document.getElementById("zonaPeleaTinker");
          const btn = document.getElementById("btnGolpeTinker");
+         const btnRetry = document.getElementById("btnReintentarTinker");
          const estado = document.getElementById("estadoPeleaTinker");
 
          if (zona) zona.style.display = "block";
-         if (btn) btn.style.display = "inline-block";
+         if (btn) {
+            btn.style.display = "inline-block";
+            btn.style.left = "20px";
+            btn.style.top = "20px";
+         }
+         if (btnRetry) btnRetry.style.display = "none";
          if (estado) estado.textContent = "¡Dale clic al botón antes de que escape!";
 
          clearInterval(intervaloTinker);
@@ -833,12 +1282,13 @@ button:hover{transform: translateY(-2px);}
             if (hpPlanta <= 0) {
                clearInterval(intervaloTinker);
                if (btn) btn.style.display = "none";
-               if (estado) estado.textContent = "💫 ¡Te mareó con polvo de hadas! Vuelve a mini fotos e inténtalo de nuevo.";
+               if (btnRetry) btnRetry.style.display = "inline-block";
+               if (estado) estado.textContent = "💫 ¡Te mareó con polvo de hadas!";
             }
-         }, 1300);
+         }, 1350);
       }
 
-      function golpearTinkerBell(){
+      function golpearTinkerBell() {
          if (hpTinker <= 0 || hpPlanta <= 0) return;
 
          hpTinker = Math.max(0, hpTinker - 15);
@@ -846,6 +1296,12 @@ button:hover{transform: translateY(-2px);}
 
          const marco = document.getElementById("marcoRecuerdo");
          const estado = document.getElementById("estadoPeleaTinker");
+         const btn = document.getElementById("btnGolpeTinker");
+
+         if (btn) {
+            btn.classList.add("golpe-dado");
+            setTimeout(() => btn.classList.remove("golpe-dado"), 120);
+         }
 
          if (hpTinker <= 50 && hpTinker > 0) {
             if (marco) marco.classList.add("fase-torcida");
@@ -854,12 +1310,12 @@ button:hover{transform: translateY(-2px);}
 
          if (hpTinker <= 0) {
             clearInterval(intervaloTinker);
-            const btn = document.getElementById("btnGolpeTinker");
             if (btn) btn.style.display = "none";
             if (marco) {
                marco.classList.remove("fase-torcida");
                marco.classList.add("victoria-planta");
             }
+            lanzarDestellos("marcoRecuerdo", 7);
             if (estado) estado.textContent = "🌿 Plantita: 'El recuerdo ha sido cubierto... Nadie vio nada.'";
          } else {
             moverBotonTinker();
@@ -878,7 +1334,7 @@ button:hover{transform: translateY(-2px);}
          btn.style.top = Math.floor(Math.random() * maxY) + "px";
       }
 
-      function actualizarBarrasTinker(){
+      function actualizarBarrasTinker() {
          const bTinker = document.getElementById("barraTinker");
          const bPlanta = document.getElementById("barraPlanta");
          const tTinker = document.getElementById("hpTinkerTxt");
@@ -904,25 +1360,34 @@ button:hover{transform: translateY(-2px);}
          if (marco) marco.classList.remove("victoria-planta", "fase-torcida");
       }
 
+      function actualizarContadorRecuerdos() {
+         const el = document.getElementById("contadorRecuerdos");
+         if (el) {
+            el.textContent = `Recuerdos vistos: ${recuerdosVistos.size} / ${miniHistorias.length}`;
+         }
+      }
+
       function renderMiniFotos() {
+         actualizarContadorRecuerdos();
          const grid = document.getElementById("gridMiniFotos");
          grid.innerHTML = "";
          miniHistorias.forEach((item, idx) => {
             const card = document.createElement("div");
-            card.className = "mini-card";
+            card.className = "mini-card" + (recuerdosVistos.has(idx) ? " visto" : "");
             card.onclick = () => abrirMiniHistoria(idx);
             const iconos = item.sprites.map(sp =>
                `<svg class="sprite-pixel" width="46" height="46" viewBox="0 0 16 16"><use href="#${sp}"/></svg>`
             ).join("");
             card.innerHTML = `
                <div class="mini-thumb">${iconos}</div>
-               <div class="mini-titulo">${item.titulo}</div>
+               <div class="mini-titulo">${recuerdosVistos.has(idx) ? "✓ " : ""}${item.titulo}</div>
             `;
             grid.appendChild(card);
          });
       }
 
       function abrirMiniHistoria(idx) {
+         recuerdosVistos.add(idx);
          const item = miniHistorias[idx];
          if (item.irAPelea) { ir("p4"); return; }
          if (item.irATateti) { ir("p5"); return; }
@@ -945,11 +1410,12 @@ button:hover{transform: translateY(-2px);}
             if (musicaFondo) musicaFondo.pause();
             audioRecuerdo.src = cancionEspecial;
             audioRecuerdo.load();
-            audioRecuerdo.play().catch(err => console.log("Error audio", err));
-         } else if (musicaFondo && yaDesperto) {
+            if (!musicaSilenciada) {
+               audioRecuerdo.play().catch(err => console.log("Error audio", err));
+            }
+         } else if (musicaFondo && yaDesperto && !musicaSilenciada) {
             musicaFondo.play().catch(() => {});
          }
-
 
          const elTitulo = document.getElementById("tituloHistoria");
          if (elTitulo) elTitulo.innerText = item.titulo || "";
@@ -957,7 +1423,7 @@ button:hover{transform: translateY(-2px);}
          const escena = document.getElementById("escenaMini");
          if (escena && Array.isArray(item.sprites)) {
             escena.innerHTML = item.sprites.map(sp => {
-               const claseAnim = item.bailar ? "anim-bailar" : (sp.includes("ojos-cerrados") ? "anim-ojos-cerrados" : "anim-flot");
+               const claseAnim = item.bailar ? "anim-bailar" : (sp.includes("ojos-cerrados") ? "anim-ojos-cerrados" : "anim-flotar");
                return `<svg class="sprite-pixel ${claseAnim}" width="80" height="80" viewBox="0 0 16 16"><use href="#${sp}"/></svg>`;
             }).join("");
          }
@@ -969,8 +1435,8 @@ button:hover{transform: translateY(-2px);}
             img.src = item.foto;
 
             if (item.titulo.toLowerCase().includes("cuervo")) {
-                void img.offsetWidth;
-                img.classList.add("quemado");
+               void img.offsetWidth;
+               img.classList.add("quemado");
             }
          } else {
             img.style.display = "none";
@@ -1051,7 +1517,7 @@ button:hover{transform: translateY(-2px);}
          }
       }
 
-      function elegirJugadaCuervo(){ 
+      function elegirJugadaCuervo() { 
          const lineas = [
             [0, 1, 2], [3, 4, 5], [6, 7, 8],
             [0, 3, 6], [1, 4, 7], [2, 5, 8],
@@ -1067,31 +1533,31 @@ button:hover{transform: translateY(-2px);}
             }
          }
 
-         for(const[a, b, c] of lineas) {
+         for (const [a, b, c] of lineas) {
             const vals = [juego[a], juego[b], juego[c]];
-            if(vals.filter(v => v === "p").length === 2 && vals.includes("")) {
+            if (vals.filter(v => v === "p").length === 2 && vals.includes("")) {
                if (juego[a] === "") return a;
                if (juego[b] === "") return b;
                if (juego[c] === "") return c;
             }
          }
 
-         if(juego[4] === "") return 4;
+         if (juego[4] === "") return 4;
 
-         const opuesta =[
+         const opuesta = [
             [0, 8],
             [8, 0],
             [2, 6],
             [6, 2]
          ];
          for (const [jug, op] of opuesta) {
-            if (juego[jug] === "p" && juego[op] === "" ) {
+            if (juego[jug] === "p" && juego[op] === "") {
                return op;
             }
          }
 
          const esquinas = [0, 2, 6, 8].filter(idx => juego[idx] === "");
-         if(esquinas.length > 0) {
+         if (esquinas.length > 0) {
             return esquinas[Math.floor(Math.random() * esquinas.length)];
          }
 
@@ -1125,12 +1591,16 @@ button:hover{transform: translateY(-2px);}
             [0,3,6],[1,4,7],[2,5,8],
             [0,4,8],[2,4,6]
          ];
+         const casillas = document.querySelectorAll(".casilla");
          for (const l of lineas) {
             if (juego[l[0]] !== "" && juego[l[0]] === juego[l[1]] && juego[l[1]] === juego[l[2]]) {
                terminado = true;
+               l.forEach(idx => {
+                  if (casillas[idx]) casillas[idx].classList.add("ganadora");
+               });
                if (juego[l[0]] === "p") {
                   document.getElementById("resultado").innerText =
-                  "¡Jajajajaja, en tu cara, amo! Le gané a tu amiga a la primera, ¡oh, yeah, yeah! Estaba hermoso Emanuel sin camisa, jajajajaj, era una broma.";
+                  "¡Bien jugado, Yuliana! ¡La plantita ganó el tres en raya! 🌿✨";
                } else {
                   document.getElementById("resultado").innerText =
                   "¡Te ganó! Mira que hasta yo vi venir esa jugada desde la pantalla.";
@@ -1149,7 +1619,11 @@ button:hover{transform: translateY(-2px);}
       function cerrarCortinaFinal() {
          const cortina = document.getElementById("cortinaFinal");
          cortina.classList.add("visible");
-         setTimeout(() => cortina.classList.add("cerrada"), 40);
+         requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+               cortina.classList.add("cerrada");
+            });
+         });
       }
 
       function reiniciarTodo() {
@@ -1158,14 +1632,22 @@ button:hover{transform: translateY(-2px);}
          setTimeout(() => {
             cortina.classList.remove("visible");
             yaDesperto = false;
+            turnoIntro = 0;
+            introTerminada = false;
+
+            const cajaIntro = document.getElementById("caja-narrador");
+            const plantaSvg = document.getElementById("svgInicioPlanta");
+            if (cajaIntro) cajaIntro.style.display = "block";
+            if (plantaSvg) {
+               plantaSvg.classList.remove("salto-despertar", "pulso-planta");
+               plantaSvg.classList.add("anim-ojos-cerrados");
+            }
+
             document.getElementById("usoInicialPlanta").setAttribute("href", "#sprite-planta-dormida");
-            document.getElementById("svgInicioPlanta").classList.remove("salto-despertar");
-            document.getElementById("svgInicioPlanta").classList.add("anim-ojos-cerrados");
             document.getElementById("zzzIndicador").innerText = "Zzz...";
-            document.getElementById("tituloInicio").innerText = "Shhh... la plantita está dormida";
-            document.getElementById("textoInicio").innerText = "Toca la pantalla para despertarla y abrir tu carta de Navidad 🎄";
+            mostrarTurnoIntro();
             ir("p0");
-         }, 600);
+         }, 650);
       }
    </script>
 </body>
