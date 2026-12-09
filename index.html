@@ -24,6 +24,98 @@ body{
     image-rendering: crisp-edges;
 }
 
+/* Animaciones internas dentro de los SVG pixel art */
+.svg-hojas{
+    transform-origin: 8px 8px;
+    animation: mecerHojas 2.1s ease-in-out infinite;
+}
+@keyframes mecerHojas{
+    0%, 100%{ transform: rotate(0deg) translateY(0); }
+    50%{ transform: rotate(-4deg) translateY(-0.35px); }
+}
+
+.svg-gorro{
+    transform-origin: 8px 3px;
+    animation: mecerGorro 1.8s ease-in-out infinite;
+}
+@keyframes mecerGorro{
+    0%, 100%{ transform: rotate(0deg); }
+    50%{ transform: rotate(5deg); }
+}
+
+.svg-ala-cuervo{
+    transform-origin: 4px 9px;
+    animation: aleteoCuervo 0.45s steps(2, end) infinite;
+}
+@keyframes aleteoCuervo{
+    0%, 100%{ transform: translateY(0); }
+    50%{ transform: translateY(-1px); }
+}
+
+/* Contenedor de personaje con sombra en el suelo */
+.actor-pixel{
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.actor-pixel svg{
+    position: relative;
+    z-index: 2;
+}
+
+.sombra-suelo{
+    width: 44px;
+    height: 8px;
+    background: rgba(0, 0, 0, 0.48);
+    border-radius: 50%;
+    margin-top: -6px;
+    z-index: 1;
+    animation: sombraRespirar 1.7s ease-in-out infinite;
+    will-change: transform, opacity;
+}
+
+.actor-pixel.en-aire .sombra-suelo{
+    animation: sombraFlotar 1.8s ease-in-out infinite;
+}
+
+.actor-pixel.bailando .sombra-suelo{
+    animation: sombraBailar 0.95s ease-in-out infinite;
+}
+
+@keyframes sombraRespirar{
+    0%, 100%{ transform: scaleX(1); opacity: 0.48; }
+    45%{ transform: scaleX(0.88); opacity: 0.36; }
+    75%{ transform: scaleX(1.06); opacity: 0.54; }
+}
+
+@keyframes sombraFlotar{
+    0%, 100%{ transform: scaleX(1); opacity: 0.46; }
+    50%{ transform: scaleX(0.76); opacity: 0.28; }
+}
+
+@keyframes sombraBailar{
+    0%, 100%{ transform: translateX(0) scaleX(1); opacity: 0.48; }
+    20%{ transform: translateX(-4px) scaleX(0.82); opacity: 0.34; }
+    60%{ transform: translateX(4px) scaleX(0.82); opacity: 0.34; }
+}
+
+/* Reacción al tocar un personaje */
+.reaccion-toque{
+    animation: toqueRebote 0.36s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+@keyframes toqueRebote{
+    0%{ transform: scale(1); }
+    35%{ transform: scale(1.16, 0.88) translateY(3px); }
+    70%{ transform: scale(0.94, 1.08) translateY(-7px); }
+    100%{ transform: scale(1) translateY(0); }
+}
+
 .pantalla{
     display: none;
     width: 100%;
@@ -167,6 +259,24 @@ button:active{
     to{transform: translate(28px, -8px);opacity: 1;}
 }
 
+/* Clases de animación pixel art fluidas */
+.pixel-vivo{
+    animation: respirarPixel 1.7s ease-in-out infinite;
+    transform-origin: center bottom;
+    will-change: transform;
+}
+@keyframes respirarPixel{
+    0%, 100%{
+        transform: translate3d(0, 0, 0) scaleX(1) scaleY(1);
+    }
+    45%{
+        transform: translate3d(0, -3px, 0) scaleX(0.97) scaleY(1.04);
+    }
+    75%{
+        transform: translate3d(0, 0, 0) scaleX(1.03) scaleY(0.97);
+    }
+}
+
 .salto-despertar{
     animation: saltoAlegria .48s ease 2;
 }
@@ -213,6 +323,7 @@ button:active{
     font-size: 13px;
     font-weight: bold;
     cursor: pointer;
+    transition: transform 0.18s ease, filter 0.18s ease;
 }
 
 .p1{transform: translate(-50%,-50%) rotate(0deg) translate(110px) rotate(0deg)}
@@ -379,19 +490,50 @@ button:active{
     will-change: transform, filter, box-shadow;
 }
 
+/* Cuadro interactivo del regalo */
+.caja-regalo-interaccion{
+   margin: 12px auto;
+   padding: 14px;
+   width: 100%;
+   max-width: 420px;
+   border-radius: 12px;
+   background: rgba(255, 255, 255, 0.08);
+   border: 2px dashed #ffd54f;
+   text-align: center;
+   cursor: pointer;
+}
+.regalo-rojo-box{
+   font-size: 46px;
+   margin: 10px 0 4px;
+   animation: saltoAlegria 0.55s ease 2;
+}
+.etiqueta-regalo{
+   font-size: 13px;
+   font-weight: bold;
+   color: #ffe082;
+}
+
 /* Escenario pixel art y diálogos */
 .escenario-pixel{
-   min-height: 160px;
+   position: relative;
+   min-height: 164px;
    background: rgba(0,0,0,0.38);
    border: 2px solid rgba(255,255,255,0.16);
    border-radius: 12px;
    display: flex;
    align-items: center;
    justify-content: center;
-   gap: 28px;
-   padding: 14px;
+   gap: 32px;
+   padding: 16px;
    margin-bottom: 14px;
+   overflow: hidden;
 }
+
+.escenario-navidad{
+   background: radial-gradient(circle at center, rgba(255, 213, 79, 0.16), rgba(0, 0, 0, 0.42));
+   border-color: rgba(255, 224, 130, 0.42);
+}
+
 .anim-flotar{animation: flotar 1.8s ease-in-out infinite;will-change: transform;}
 @keyframes flotar{0%,100%{transform: translateY(0)}50%{transform: translateY(-7px)}}
 
@@ -401,18 +543,71 @@ button:active{
     50%{transform: scaleY(1) translateY(-3px);}
 }
 
-.anim-pelea{animation: temblor .28s infinite;will-change: transform;}
-@keyframes temblor{0%,100%{transform: translateX(0)}50%{transform: translateX(6px)}}
-
-.anim-golpe-planta{animation: embestidaPlanta .38s ease;will-change: transform;}
-@keyframes embestidaPlanta{
-    0%{transform: translateX(0) scale(1);}
-    45%{transform: translateX(18px) scale(1.08);}
-    100%{transform: translateX(0) scale(1);}
+.anim-cuervo-alerta{
+    animation: alertaCuervo 0.55s steps(3, end) infinite;
+    transform-origin: center center;
+    will-change: transform;
+}
+@keyframes alertaCuervo{
+    0%{ transform: translate3d(0, 0, 0) rotate(0deg); }
+    33%{ transform: translate3d(4px, -3px, 0) rotate(4deg); }
+    66%{ transform: translate3d(-3px, 2px, 0) rotate(-3deg); }
+    100%{ transform: translate3d(0, 0, 0) rotate(0deg); }
 }
 
-.anim-abrazo{animation: abrazo .95s ease-in-out infinite;will-change: transform;}
-@keyframes abrazo{0%,100%{transform: scale(1)}50%{transform: scale(1.08)}}
+.anim-ataque-rapido{
+    animation: ataqueRapido 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    transform-origin: center bottom;
+    will-change: transform;
+}
+@keyframes ataqueRapido{
+    0%{ transform: translate3d(0, 0, 0) scale(1); }
+    35%{ transform: translate3d(20px, -4px, 0) scale(1.12, 0.92) rotate(6deg); }
+    70%{ transform: translate3d(-4px, 0, 0) scale(0.96, 1.04); }
+    100%{ transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+}
+
+.anim-recibir-golpe{
+    animation: recibirGolpe 0.32s steps(2, end) !important;
+}
+@keyframes recibirGolpe{
+    0%{ transform: translate3d(0, 0, 0); opacity: 1; }
+    30%{ transform: translate3d(12px, -4px, 0) rotate(8deg); opacity: 0.45; }
+    65%{ transform: translate3d(-4px, 0, 0) rotate(-3deg); opacity: 0.85; }
+    100%{ transform: translate3d(0, 0, 0) rotate(0deg); opacity: 1; }
+}
+
+.anim-cuervo-ataca{
+    animation: cuervoAtaca 0.42s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    will-change: transform;
+}
+@keyframes cuervoAtaca{
+    0%{ transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+    35%{ transform: translate3d(-26px, 4px, 0) scale(1.14, 0.94) rotate(-10deg); }
+    70%{ transform: translate3d(6px, -2px, 0) scale(0.98, 1.03); }
+    100%{ transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+}
+
+.anim-planta-golpeada{
+    animation: plantaGolpeada 0.36s steps(2, end) !important;
+    will-change: transform;
+}
+@keyframes plantaGolpeada{
+    0%{ transform: translate3d(0, 0, 0) rotate(0deg); }
+    30%{ transform: translate3d(-10px, 2px, 0) rotate(-8deg); }
+    65%{ transform: translate3d(6px, 0, 0) rotate(5deg); }
+    100%{ transform: translate3d(0, 0, 0) rotate(0deg); }
+}
+
+.anim-celebrar{
+    animation: celebrarPixel 0.85s ease-in-out infinite;
+    transform-origin: center bottom;
+    will-change: transform;
+}
+@keyframes celebrarPixel{
+    0%, 100%{ transform: translate3d(0, 0, 0) scale(1); }
+    50%{ transform: translate3d(0, -10px, 0) scale(1.07, 0.95); }
+}
 
 .dialogo{
    background: rgba(15,23,42,0.95);
@@ -545,7 +740,7 @@ button:active{
    font-weight: bold;
    cursor: pointer;
    touch-action: manipulation;
-   transition: top 0.16s ease, left 0.16s ease, transform 0.12s ease;
+   transition: top 0.14s ease, left 0.14s ease, transform 0.12s ease;
 }
 
 .btn-atacar-tinker.golpe-dado {
@@ -553,7 +748,7 @@ button:active{
 }
 
 .anim-bailar {
-   animation: bailarPlanta 0.9s ease-in-out infinite;
+   animation: bailarPlanta 0.95s ease-in-out infinite;
    transform-origin: center bottom;
    will-change: transform;
 }
@@ -563,16 +758,16 @@ button:active{
        transform: translate3d(0, 0, 0) rotate(0deg) scale(1, 1);
    }
    20% {
-       transform: translate3d(-4px, -6px, 0) rotate(-7deg) scale(1.04, 0.97);
+       transform: translate3d(-4px, -6px, 0) rotate(-6deg) scale(1.04, 0.96);
    }
    40% {
        transform: translate3d(0, 0, 0) rotate(0deg) scale(0.98, 1.03);
    }
    60% {
-       transform: translate3d(4px, -6px, 0) rotate(7deg) scale(1.04, 0.97);
+       transform: translate3d(4px, -6px, 0) rotate(6deg) scale(1.04, 0.96);
    }
    80% {
-       transform: translate3d(0, -2px, 0) rotate(0deg) scale(1.01, 1);
+       transform: translate3d(0, -2px, 0) rotate(0deg) scale(1.01, 0.99);
    }
 }
 
@@ -590,6 +785,7 @@ button:active{
    z-index: 20;
    cursor: pointer;
    font-size: 0.85rem;
+   text-align: left;
 }
 
 .nombre-hablante {
@@ -598,6 +794,8 @@ button:active{
    color: #facc15;
    font-size: 0.85rem;
    margin-bottom: 4px;
+   text-transform: uppercase;
+   font-family: 'Courier New', Courier, monospace;
 }
 
 .indicador-clic {
@@ -652,47 +850,55 @@ button:active{
       <source src="jingle-bell.m4a">
    </audio>
 
-   <!-- Sprites SVG Pixel Art -->
+   <!-- Sprites SVG Pixel Art con piezas animadas -->
    <svg width="0" height="0" style="position: absolute;">
       <defs>
          <g id="sprite-planta-dormida">
             <rect x="6" y="12" width="4" height="3" fill="#8d5524"/>
             <rect x="5" y="13" width="6" height="3" fill="#a46832"/>
-            <rect x="7" y="8" width="2" height="4" fill="#27ae60"/>
-            <rect x="4" y="7" width="3" height="2" fill="#2ecc71"/>
-            <rect x="9" y="7" width="3" height="2" fill="#2ecc71"/>
-            <rect x="6" y="4" width="4" height="4" fill="#27ae60"/>
-            <rect x="7" y="6" width="1" height="1" fill="#111"/>
-            <rect x="9" y="6" width="1" height="1" fill="#111"/>
+            <g class="svg-hojas">
+               <rect x="7" y="8" width="2" height="4" fill="#27ae60"/>
+               <rect x="4" y="7" width="3" height="2" fill="#2ecc71"/>
+               <rect x="9" y="7" width="3" height="2" fill="#2ecc71"/>
+               <rect x="6" y="4" width="4" height="4" fill="#27ae60"/>
+               <rect x="7" y="6" width="1" height="1" fill="#111"/>
+               <rect x="9" y="6" width="1" height="1" fill="#111"/>
+            </g>
          </g>
 
          <g id="sprite-planta-ojos-cerrados">
             <rect x="6" y="12" width="4" height="3" fill="#8d5524"/>
             <rect x="5" y="13" width="6" height="3" fill="#a46832"/>
-            <rect x="7" y="8" width="2" height="4" fill="#2ecc71"/>
-            <rect x="4" y="6" width="3" height="3" fill="#4cd964"/>
-            <rect x="9" y="6" width="3" height="3" fill="#4cd964"/>
-            <rect x="6" y="4" width="4" height="4" fill="#27ae60"/>
-            <rect x="7" y="6" width="1" height="1" fill="#111"/>
-            <rect x="9" y="6" width="1" height="1" fill="#111"/>
+            <g class="svg-hojas">
+               <rect x="7" y="8" width="2" height="4" fill="#2ecc71"/>
+               <rect x="4" y="6" width="3" height="3" fill="#4cd964"/>
+               <rect x="9" y="6" width="3" height="3" fill="#4cd964"/>
+               <rect x="6" y="4" width="4" height="4" fill="#27ae60"/>
+               <rect x="7" y="6" width="1" height="1" fill="#111"/>
+               <rect x="9" y="6" width="1" height="1" fill="#111"/>
+            </g>
          </g>
 
          <g id="sprite-planta">
             <rect x="6" y="12" width="4" height="3" fill="#8d5524"/>
             <rect x="5" y="13" width="6" height="3" fill="#a46832"/>
-            <rect x="7" y="8" width="2" height="4" fill="#2ecc71"/>
-            <rect x="4" y="6" width="3" height="3" fill="#4cd964"/>
-            <rect x="9" y="6" width="3" height="3" fill="#4cd964"/>
-            <rect x="6" y="4" width="4" height="4" fill="#27ae60"/>
-            <rect x="7" y="5" width="1" height="1" fill="#111"/>
-            <rect x="9" y="5" width="1" height="1" fill="#111"/>
+            <g class="svg-hojas">
+               <rect x="7" y="8" width="2" height="4" fill="#2ecc71"/>
+               <rect x="4" y="6" width="3" height="3" fill="#4cd964"/>
+               <rect x="9" y="6" width="3" height="3" fill="#4cd964"/>
+               <rect x="6" y="4" width="4" height="4" fill="#27ae60"/>
+               <rect x="7" y="5" width="1" height="1" fill="#111"/>
+               <rect x="9" y="5" width="1" height="1" fill="#111"/>
+            </g>
          </g>
 
          <g id="sprite-planta-navidad">
             <use href="#sprite-planta"/>
-            <rect x="6" y="1" width="4" height="2" fill="#e53935"/> 
-            <rect x="5" y="3" width="6" height="1" fill="#ffffff"/>
-            <rect x="10" y="1" width="2" height="2" fill="#ffffff"/>
+            <g class="svg-gorro">
+               <rect x="6" y="1" width="4" height="2" fill="#e53935"/> 
+               <rect x="5" y="3" width="6" height="1" fill="#ffffff"/>
+               <rect x="10" y="1" width="2" height="2" fill="#ffffff"/>
+            </g>
          </g>
           
          <g id="sprite-cuervo">
@@ -702,18 +908,40 @@ button:active{
             <rect x="11" y="5" width="3" height="2" fill="#fbc02d"/>
             <rect x="9" y="5" width="1" height="1" fill="#ff3d00"/>
             <rect x="4" y="8" width="6" height="5" fill="#181b20"/>
-            <rect x="2" y="8" width="2" height="4" fill="#374151"/>
+            <g class="svg-ala-cuervo">
+               <rect x="2" y="8" width="2" height="4" fill="#374151"/>
+            </g>
             <rect x="5" y="13" width="2" height="2" fill="#d4a359"/>
             <rect x="8" y="13" width="2" height="2" fill="#d4a359"/>
             <rect x="10" y="11" width="4" height="2" fill="#181b20"/>
          </g>
 
          <g id="sprite-duende">
-            <rect x="6" y="1" width="4" height="2" fill="#2e7d32"/>
-            <rect x="5" y="3" width="6" height="1" fill="#fff"/>
+            <g class="svg-gorro">
+               <rect x="6" y="1" width="4" height="2" fill="#2e7d32"/>
+               <rect x="5" y="3" width="6" height="1" fill="#fff"/>
+            </g>
             <rect x="6" y="4" width="4" height="3" fill="#ffe0b2"/>
             <rect x="5" y="7" width="6" height="4" fill="#43a047"/>
             <rect x="6" y="11" width="4" height="3" fill="#c62828"/>
+         </g>
+
+         <g id="sprite-oso-sombrero">
+            <rect x="6" y="0" width="4" height="1" fill="#ffd54f"/>
+            <rect x="5" y="1" width="6" height="1" fill="#e53935"/>
+            <rect x="4" y="2" width="3" height="2" fill="#8d5524"/>
+            <rect x="9" y="2" width="3" height="2" fill="#8d5524"/>
+            <rect x="5" y="4" width="6" height="4" fill="#a46832"/>
+            <rect x="7" y="6" width="2" height="2" fill="#d7ccc8"/>
+            <rect x="7" y="6" width="2" height="1" fill="#3e2723"/>
+            <rect x="6" y="5" width="1" height="1" fill="#111"/>
+            <rect x="9" y="5" width="1" height="1" fill="#111"/>
+            <rect x="4" y="8" width="8" height="5" fill="#8d5524"/>
+            <rect x="6" y="9" width="4" height="3" fill="#d7ccc8"/>
+            <rect x="2" y="8" width="2" height="3" fill="#a46832"/>
+            <rect x="12" y="8" width="2" height="3" fill="#a46832"/>
+            <rect x="5" y="13" width="2" height="2" fill="#795548"/>
+            <rect x="9" y="13" width="2" height="2" fill="#795548"/>
          </g>
       </defs>
    </svg>
@@ -722,9 +950,12 @@ button:active{
    <section id="p0" class="pantalla activa">
       <div id="zzzIndicador" class="zzz">Zzz...</div>
       <div id="destellosInicio" class="destellos-wrap">
-         <svg id="svgInicioPlanta" class="sprite-pixel anim-ojos-cerrados" width="104" height="104" viewBox="0 0 16 16" onclick="intentarDespertarPlanta()" style="cursor: pointer;">
-            <use id="usoInicialPlanta" href="#sprite-planta-dormida"/>
-         </svg>
+         <div class="actor-pixel" onclick="intentarDespertarPlanta()">
+            <svg id="svgInicioPlanta" class="sprite-pixel anim-ojos-cerrados" width="104" height="104" viewBox="0 0 16 16">
+               <use id="usoInicialPlanta" href="#sprite-planta-dormida"/>
+            </svg>
+            <div class="sombra-suelo" style="width: 56px;"></div>
+         </div>
       </div>
 
       <div id="caja-narrador" class="dialogo-intro" onclick="avanzarIntro()">
@@ -741,7 +972,7 @@ button:active{
 
       <div class="flor-wrap">
          <div class="centro-flor">
-            <svg class="sprite-pixel" width="46" height="46" viewBox="0 0 16 16"><use href="#sprite-planta"/></svg>
+            <svg class="sprite-pixel pixel-vivo" width="46" height="46" viewBox="0 0 16 16"><use href="#sprite-planta"/></svg>
          </div>
          <button class="petalo p1 activo" onclick="abrirPetalo1()">Pétalo 1 ✨</button>
          <button class="petalo p2 cerrado-vacio" onclick="avisoCerrado(2)">Pétalo 2 🔒</button>
@@ -760,12 +991,13 @@ button:active{
       <div id="gridMiniFotos" class="grid-fotos"></div>
 
       <div class="controles-fila">
+         <button type="button" class="btn-sec" onclick="abrirEscenaEnvidiaOso()">🧸 Escena de la plantita y el oso</button>
          <button onclick="ir('p6')">Ir al cierre navideño 🎅</button>
          <button class="btn-sec" onclick="ir('p1')">Cerrar pétalo</button>
       </div>
    </section>
 
-   <!-- 3: MINI HISTORIA DE UNA FOTO -->
+   <!-- 3: MINI HISTORIA DE UNA FOTO / ESCENA -->
    <section id="p3" class="pantalla">
       <h1 id="tituloHistoria">Recuerdo</h1>
       <div class="escenario-pixel" id="escenaMini"></div>
@@ -784,7 +1016,7 @@ button:active{
          </div>
 
          <p id="estadoPeleaTinker" style="font-size: 13px; color: #ffd54f; margin: 6px 0;">
-            ¡Atrapa a Tinker Bell antes de que te llene de polvo tóxico!
+            ¡Rápido! Tinker Bell se mueve sin parar.
          </p>
 
          <div id="arenaTinker" class="arena-tinker">
@@ -807,21 +1039,33 @@ button:active{
    <!-- 4: PELEA CON EL CUERVO DRAGÓN -->
    <section id="p4" class="pantalla">
       <h1>⚔ Pelea: la plantita vs el Cuervo Dragón ⚔</h1>
-      <div class="escenario-pixel">
-         <svg id="spritePeleaPlanta" class="sprite-pixel anim-flotar" width="84" height="84" viewBox="0 0 16 16"><use href="#sprite-planta"/></svg>
-         <svg id="spritePeleaCuervo" class="sprite-pixel anim-pelea" width="80" height="80" viewBox="0 0 16 16"><use href="#sprite-cuervo"/></svg>
+      <div id="escenarioPelea" class="escenario-pixel">
+         <div class="actor-pixel" onclick="reaccionarActor(this)">
+            <svg id="spritePeleaPlanta" class="sprite-pixel pixel-vivo" width="84" height="84" viewBox="0 0 16 16"><use href="#sprite-planta"/></svg>
+            <div class="sombra-suelo"></div>
+         </div>
+         <div class="actor-pixel en-aire" onclick="reaccionarActor(this)">
+            <svg id="spritePeleaCuervo" class="sprite-pixel anim-cuervo-alerta" width="80" height="80" viewBox="0 0 16 16"><use href="#sprite-cuervo"/></svg>
+            <div class="sombra-suelo"></div>
+         </div>
       </div>
       <div class="dialogo"><b>Cuervo Dragón:</b> "¡Voy a quemar todo con mi fuego! 🔥"</div>
       <div class="dialogo"><b>🌿 Plantita:</b> "¡No podrás! ¡Mi escudo de raíces y tentáculos nos protege! 🌿"</div>
       <div class="barra"><div id="vidaCuervo"></div></div>
       <button onclick="golpearCuervo()">¡DEFENDER Y ATACAR! 🌿</button>
-      <p id="textoPelea">Toca 5 veces.</p>
+      <p id="textoPelea">Golpes: 0 / 10 — ¡Ataca rápido o el cuervo lanzará fuego!</p>
 
       <div id="finalPelea" style="display: none; margin-top: 14px;">
          <div class="dialogo"><b>Cuervo Dragón:</b> "Perdón... tu defensa es muy fuerte, no quise quemar nuestro recuerdo."</div>
-         <div class="escenario-pixel anim-abrazo">
-            <svg class="sprite-pixel anim-ojos-cerrados" width="78" height="78" viewBox="0 0 16 16"><use href="#sprite-planta-ojos-cerrados"/></svg>
-            <svg class="sprite-pixel" width="74" height="74" viewBox="0 0 16 16"><use href="#sprite-cuervo"/></svg>
+         <div class="escenario-pixel">
+            <div class="actor-pixel" onclick="reaccionarActor(this)">
+               <svg class="sprite-pixel anim-ojos-cerrados" width="78" height="78" viewBox="0 0 16 16"><use href="#sprite-planta-ojos-cerrados"/></svg>
+               <div class="sombra-suelo"></div>
+            </div>
+            <div class="actor-pixel" onclick="reaccionarActor(this)">
+               <svg class="sprite-pixel pixel-vivo" width="74" height="74" viewBox="0 0 16 16"><use href="#sprite-cuervo"/></svg>
+               <div class="sombra-suelo"></div>
+            </div>
          </div>
          <div class="dialogo"><b>🌿 Plantita:</b> "Todo bien, amigo cuervo. Aquí seguimos charlando y recordando."</div>
          <button onclick="ir('p5')">Seguir al Tres en raya 🎮</button>
@@ -847,10 +1091,19 @@ button:active{
    <!-- 6: CIERRE NAVIDEÑO -->
    <section id="p6" class="pantalla">
       <h1>🎄 ¡Feliz Navidad, Yuliana! 🎄</h1>
-      <div class="escenario-pixel">
-         <svg class="sprite-pixel anim-flotar" width="70" height="70" viewBox="0 0 16 16"><use href="#sprite-duende"/></svg>
-         <svg class="sprite-pixel anim-abrazo" width="88" height="88" viewBox="0 0 16 16"><use href="#sprite-planta-navidad"/></svg>
-         <svg class="sprite-pixel anim-flotar" width="70" height="70" viewBox="0 0 16 16"><use href="#sprite-duende"/></svg>
+      <div id="escenaNavidad" class="escenario-pixel escenario-navidad">
+         <div class="actor-pixel en-aire" onclick="reaccionarActor(this)">
+            <svg class="sprite-pixel anim-flotar" width="70" height="70" viewBox="0 0 16 16"><use href="#sprite-duende"/></svg>
+            <div class="sombra-suelo"></div>
+         </div>
+         <div class="actor-pixel" onclick="reaccionarActor(this)">
+            <svg class="sprite-pixel anim-celebrar" width="88" height="88" viewBox="0 0 16 16"><use href="#sprite-planta-navidad"/></svg>
+            <div class="sombra-suelo" style="width: 50px;"></div>
+         </div>
+         <div class="actor-pixel en-aire" onclick="reaccionarActor(this)">
+            <svg class="sprite-pixel anim-flotar" width="70" height="70" viewBox="0 0 16 16"><use href="#sprite-duende"/></svg>
+            <div class="sombra-suelo"></div>
+         </div>
       </div>
       <div class="dialogo"><b>🌿 Plantita:</b> "Este primer pétalo brillaba porque guardaba todos esos recuerdos, y los otros 4 esperan los que vengan. ¡Feliz Navidad, Yuliana!"</div>
       <div class="controles-fila">
@@ -940,16 +1193,23 @@ button:active{
          {
             titulo: "Regalo del Día de la Mujer 🎁",
             foto: "dia de la mujer.jpg",
-            sprites: ["sprite-planta-navidad"],
+            sprites: ["sprite-planta-ojos-cerrados"],
             dialogos: [
-               ["Recuerdo", "El regalo del Día de la Mujer que te hice; ahora que veo el video me da risa recordarlo porque no sé qué hice ahí."],
-               ["🌿 Plantita", "¡Con razón mi amo está soltero, aunque qué envidia! Pero yo también quiero mi regalo."],
-               ["🌿 Plantita", "¡Mira, apareció un regalo rojo con moño blanco! ¡Eso es para mí!"]
+               ["Recuerdo", "El regalo del Día de la Mujer que te hice, la verdad ahora que veo el video ni sabía que estaba haciendo, jajajajaja, vaya."],
+               ["🌿 Plantita", "Con razón mi amo está soltero, aunque qué envidia."],
+               ["🌿 Plantita", "¿Por qué los demás tienen sus días especiales y yo no tengo? Claro, soy un dibujo con cuerpo de serpiente, qué va a tener un día especial una cosa inexistente..."],
+               {
+                  tipo: "regalo",
+                  pregunta: "La plantita dice: '¡Pero aun así es injusto, yo quiero mi regalo!'",
+                  instruccion: "Toca la pantalla para que aparezca un regalo",
+                  respuestaQuien: "🌿 Plantita",
+                  respuestaTexto: "¡Eso es para mí! ¡Gracias, gracias, voy corriendo a abrirlo!"
+               }
             ]
          },
          {
             titulo: "Primera vez en IG con música y foto 🎵",
-            foto: "foto ig.jpg",
+            foto: "foto musical ig.jpg",
             sprites: ["sprite-planta-ojos-cerrados"],
             dialogos: [
                ["Recuerdo", "La primera vez que publiqué algo en IG con mi foto y música contigo fue por un video que viste, y ahí se notó que editar no era mi fuerte."],
@@ -1006,23 +1266,55 @@ button:active{
          actualizarBotonAudio();
       }
 
-      function lanzarDestellos(contenedorId, cantidad = 7) {
-         const wrap = document.getElementById(contenedorId);
-         if (!wrap) return;
+      function lanzarDestellosElemento(el, cantidad = 6) {
+         if (!el) return;
          const simbolos = ["✨", "✦", "🌟", "❄"];
          for (let i = 0; i < cantidad; i++) {
             const span = document.createElement("span");
             span.className = "destello";
             span.textContent = simbolos[i % simbolos.length];
             const angulo = (Math.PI * 2 * i) / cantidad;
-            const dist = 28 + Math.floor(Math.random() * 18);
+            const dist = 26 + Math.floor(Math.random() * 18);
             span.style.left = "50%";
             span.style.top = "45%";
             span.style.setProperty("--dx", `${Math.round(Math.cos(angulo) * dist)}px`);
             span.style.setProperty("--dy", `${Math.round(Math.sin(angulo) * dist)}px`);
-            wrap.appendChild(span);
-            setTimeout(() => span.remove(), 1000);
+            el.appendChild(span);
+            setTimeout(() => span.remove(), 980);
          }
+      }
+
+      function lanzarDestellos(contenedorId, cantidad = 7) {
+         lanzarDestellosElemento(document.getElementById(contenedorId), cantidad);
+      }
+
+      function lanzarFuegoCuervo() {
+         const escenario = document.getElementById("escenarioPelea");
+         if (!escenario) return;
+         const llamas = ["🔥", "💥", "⚡", "🔥"];
+         for (let i = 0; i < 5; i++) {
+            const span = document.createElement("span");
+            span.className = "destello";
+            span.textContent = llamas[i % llamas.length];
+            span.style.left = "45%";
+            span.style.top = "45%";
+            span.style.setProperty("--dx", `${-18 - Math.floor(Math.random() * 24)}px`);
+            span.style.setProperty("--dy", `${-14 + Math.floor(Math.random() * 28)}px`);
+            escenario.appendChild(span);
+            setTimeout(() => span.remove(), 950);
+         }
+      }
+
+      function reaccionarActor(actorEl) {
+         if (!actorEl) return;
+         const svg = actorEl.querySelector("svg");
+         if (svg) {
+            svg.classList.remove("reaccion-toque");
+            void svg.offsetWidth;
+            svg.classList.add("reaccion-toque");
+            setTimeout(() => svg.classList.remove("reaccion-toque"), 380);
+         }
+         lanzarDestellosElemento(actorEl, 5);
       }
 
       function mostrarTurnoIntro() {
@@ -1064,6 +1356,8 @@ button:active{
       let yaDesperto = false, golpes = 0, juego = [], turnojugador = true, terminado = false;
       let tokenBienvenida = 0;
       let saltarEscrituraActual = false;
+      let ultimoGolpeCuervo = 0;
+      let timerContraataqueCuervo = null;
 
       const guionPetalo1 = [
          {
@@ -1142,7 +1436,12 @@ button:active{
 
          const escena = document.getElementById("escenaMini");
          if (escena) {
-            escena.innerHTML = `<svg id="svgPlantaBienvenida" class="sprite-pixel salto-alegre" width="92" height="92" viewBox="0 0 16 16"><use id="usoPlantaBienvenida" href="#sprite-planta"/></svg>`;
+            escena.innerHTML = `
+               <div class="actor-pixel" onclick="reaccionarActor(this)">
+                  <svg id="svgPlantaBienvenida" class="sprite-pixel salto-alegre" width="92" height="92" viewBox="0 0 16 16"><use id="usoPlantaBienvenida" href="#sprite-planta"/></svg>
+                  <div class="sombra-suelo"></div>
+               </div>
+            `;
          }
 
          const img = document.getElementById("imgHistoria");
@@ -1173,7 +1472,9 @@ button:active{
             if (svgPlanta) {
                if (paso.sprite === "#sprite-planta-ojos-cerrados") {
                   svgPlanta.classList.remove("salto-alegre");
+                  svgPlanta.classList.add("anim-ojos-cerrados");
                } else {
+                  svgPlanta.classList.remove("anim-ojos-cerrados");
                   svgPlanta.classList.add("salto-alegre");
                }
             }
@@ -1224,6 +1525,7 @@ button:active{
       function ir(id) {
          tokenBienvenida++;
          saltarEscrituraActual = false;
+         clearInterval(timerContraataqueCuervo);
          const audioRecuerdo = document.getElementById("audioRecuerdo");
          if (audioRecuerdo) {
             audioRecuerdo.pause();
@@ -1270,11 +1572,16 @@ button:active{
             btn.style.top = "20px";
          }
          if (btnRetry) btnRetry.style.display = "none";
-         if (estado) estado.textContent = "¡Dale clic al botón antes de que escape!";
+         if (estado) estado.textContent = "¡Rápido! Tinker Bell se mueve sin parar.";
 
          clearInterval(intervaloTinker);
+         moverBotonTinker();
+
          intervaloTinker = setInterval(() => {
-            const dano = hpTinker <= 50 ? 14 : 8;
+            if (hpTinker <= 0 || hpPlanta <= 0) return;
+
+            const modoTorcido = hpTinker <= 50;
+            const dano = modoTorcido ? 22 : 14;
             hpPlanta = Math.max(0, hpPlanta - dano);
             actualizarBarrasTinker();
             moverBotonTinker();
@@ -1283,15 +1590,15 @@ button:active{
                clearInterval(intervaloTinker);
                if (btn) btn.style.display = "none";
                if (btnRetry) btnRetry.style.display = "inline-block";
-               if (estado) estado.textContent = "💫 ¡Te mareó con polvo de hadas!";
+               if (estado) estado.textContent = "💫 ¡Te mareó con polvo de hadas! Inténtalo de nuevo.";
             }
-         }, 1350);
+         }, 850);
       }
 
       function golpearTinkerBell() {
          if (hpTinker <= 0 || hpPlanta <= 0) return;
 
-         hpTinker = Math.max(0, hpTinker - 15);
+         hpTinker = Math.max(0, hpTinker - 10);
          actualizarBarrasTinker();
 
          const marco = document.getElementById("marcoRecuerdo");
@@ -1300,12 +1607,12 @@ button:active{
 
          if (btn) {
             btn.classList.add("golpe-dado");
-            setTimeout(() => btn.classList.remove("golpe-dado"), 120);
+            setTimeout(() => btn.classList.remove("golpe-dado"), 110);
          }
 
          if (hpTinker <= 50 && hpTinker > 0) {
             if (marco) marco.classList.add("fase-torcida");
-            if (estado) estado.textContent = "🚧 ¡Tinker Bell se puso TORCIDA y va más rápido!";
+            if (estado) estado.textContent = "🚧 ¡Modo torcido activado! ¡Esquiva y pega rápido!";
          }
 
          if (hpTinker <= 0) {
@@ -1376,7 +1683,7 @@ button:active{
             card.className = "mini-card" + (recuerdosVistos.has(idx) ? " visto" : "");
             card.onclick = () => abrirMiniHistoria(idx);
             const iconos = item.sprites.map(sp =>
-               `<svg class="sprite-pixel" width="46" height="46" viewBox="0 0 16 16"><use href="#${sp}"/></svg>`
+               `<svg class="sprite-pixel pixel-vivo" width="46" height="46" viewBox="0 0 16 16"><use href="#${sp}"/></svg>`
             ).join("");
             card.innerHTML = `
                <div class="mini-thumb">${iconos}</div>
@@ -1393,6 +1700,9 @@ button:active{
          if (item.irATateti) { ir("p5"); return; }
 
          ir("p3");
+         tokenBienvenida++;
+         saltarEscrituraActual = false;
+
          const musicaFondo = document.getElementById("musica");
          let audioRecuerdo = document.getElementById("audioRecuerdo");
          if (!audioRecuerdo) {
@@ -1421,11 +1731,9 @@ button:active{
          if (elTitulo) elTitulo.innerText = item.titulo || "";
 
          const escena = document.getElementById("escenaMini");
-         if (escena && Array.isArray(item.sprites)) {
-            escena.innerHTML = item.sprites.map(sp => {
-               const claseAnim = item.bailar ? "anim-bailar" : (sp.includes("ojos-cerrados") ? "anim-ojos-cerrados" : "anim-flotar");
-               return `<svg class="sprite-pixel ${claseAnim}" width="80" height="80" viewBox="0 0 16 16"><use href="#${sp}"/></svg>`;
-            }).join("");
+         const esNavidad = Array.isArray(item.sprites) && item.sprites.some(s => s.includes("navidad"));
+         if (escena) {
+            escena.classList.toggle("escenario-navidad", esNavidad);
          }
 
          const img = document.getElementById("imgHistoria");
@@ -1451,53 +1759,372 @@ button:active{
          }
 
          const cont = document.getElementById("listaDialogos");
-         cont.innerHTML = item.dialogos.map(([quien, frase]) =>
-            `<div class="dialogo"><b>${quien}:</b> "${frase}"</div>`
-         ).join("");
-         
-         if (item.esTateti) {
-            cont.innerHTML += `<button onclick="ir('p5')">Jugar Tres en Raya 🎮</button>`;
+         cont.innerHTML = `
+            <div id="caja-dialogo-recuerdo" class="dialogo-intro" style="max-width: 520px; font-size: 0.98rem;">
+               <span id="hablante-recuerdo" class="nombre-hablante"></span>
+               <p id="texto-dialogo-recuerdo" style="margin: 4px 0 0;"></p>
+               <span id="indicador-recuerdo" class="indicador-clic">Toca para continuar ➡</span>
+            </div>
+            <div id="acciones-final-recuerdo" class="controles-fila" style="display: none; margin-top: 12px;"></div>
+         `;
+
+         const caja = document.getElementById("caja-dialogo-recuerdo");
+         const hablanteEl = document.getElementById("hablante-recuerdo");
+         const textoEl = document.getElementById("texto-dialogo-recuerdo");
+         const indicadorEl = document.getElementById("indicador-recuerdo");
+         const accionesEl = document.getElementById("acciones-final-recuerdo");
+
+         let pasoActual = 0;
+
+         function actualizarEscenaPorPaso(quien, frase) {
+            if (!escena || !Array.isArray(item.sprites) || item.sprites.length === 0) return;
+
+            const esPlantaHablando = quien.toLowerCase().includes("plantita");
+            const debeBailar = item.bailar && esPlantaHablando && frase.toLowerCase().includes("muevo");
+
+            escena.innerHTML = item.sprites.map(sp => {
+               const esCuervo = sp.includes("cuervo");
+               let claseAnim = esCuervo ? "anim-flotar" : "pixel-vivo";
+               let claseActor = esCuervo ? "en-aire" : "";
+
+               if (debeBailar && !esCuervo) {
+                  claseAnim = "anim-bailar";
+                  claseActor = "bailando";
+               } else if (!esPlantaHablando && !esCuervo && item.bailar) {
+                  claseAnim = "pixel-vivo";
+                  claseActor = "";
+               } else if (sp.includes("ojos-cerrados")) {
+                  claseAnim = "anim-ojos-cerrados";
+               }
+
+               return `
+                  <div class="actor-pixel ${claseActor}" onclick="reaccionarActor(this)">
+                     <svg class="sprite-pixel ${claseAnim}" width="80" height="80" viewBox="0 0 16 16"><use href="#${sp}"/></svg>
+                     <div class="sombra-suelo"></div>
+                  </div>
+               `;
+            }).join("");
+
+            if (esPlantaHablando) {
+               const primerActor = escena.querySelector(".actor-pixel");
+               reaccionarActor(primerActor);
+            }
          }
-         if (item.esPelea) {
-            cont.innerHTML += `<button onclick="ir('p4')">Ir a la pelea ⚔️</button>`;
+
+         function mostrarBotonesFinales() {
+            accionesEl.style.display = "flex";
+            accionesEl.innerHTML = "";
+
+            if (item.esTateti) {
+               const btnTateti = document.createElement("button");
+               btnTateti.textContent = "Jugar Tres en Raya 🎮";
+               btnTateti.onclick = () => ir("p5");
+               accionesEl.appendChild(btnTateti);
+            }
+            if (item.esPelea) {
+               const btnPelea = document.createElement("button");
+               btnPelea.textContent = "Ir a la pelea ⚔️";
+               btnPelea.onclick = () => ir("p4");
+               accionesEl.appendChild(btnPelea);
+            }
          }
+
+         function mostrarPasoRecuerdo() {
+            if (!document.getElementById("caja-dialogo-recuerdo")) return;
+            const paso = item.dialogos[pasoActual];
+            accionesEl.style.display = "none";
+            accionesEl.innerHTML = "";
+
+            if (typeof paso === "object" && paso.tipo === "regalo") {
+               hablanteEl.textContent = "🌿 Plantita";
+               textoEl.textContent = `"${paso.pregunta.replace(/^La plantita dice:\s*'|'$/g, "")}"`;
+               indicadorEl.textContent = "Toca el cuadro para invocar el regalo 🎁";
+
+               accionesEl.style.display = "flex";
+               accionesEl.innerHTML = `
+                  <div id="zonaRegaloMagico" class="caja-regalo-interaccion" onclick="event.stopPropagation(); revelarRegaloMagico();">
+                     <p style="margin:0; font-weight:bold; color:#ffe082;">${paso.instruccion}</p>
+                     <button type="button" style="margin-top:8px;">🎁 Tocar pantalla</button>
+                  </div>
+               `;
+
+               window.revelarRegaloMagico = function() {
+                  const zona = document.getElementById("zonaRegaloMagico");
+                  if (!zona || zona.dataset.abierto === "1") return;
+                  zona.dataset.abierto = "1";
+
+                  zona.innerHTML = `
+                     <div class="regalo-rojo-box">🎁🎀</div>
+                     <div class="etiqueta-regalo">¡Apareció un regalo rojo con moño blanco!</div>
+                  `;
+
+                  hablanteEl.textContent = paso.respuestaQuien;
+                  textoEl.textContent = `"${paso.respuestaTexto}"`;
+                  indicadorEl.textContent = pasoActual < item.dialogos.length - 1
+                     ? "Toca para continuar ➡"
+                     : "Fin de este diálogo ✓";
+
+                  if (escena) {
+                     escena.innerHTML = `
+                        <div class="actor-pixel" onclick="reaccionarActor(this)">
+                           <svg class="sprite-pixel salto-despertar anim-celebrar" width="84" height="84" viewBox="0 0 16 16"><use href="#sprite-planta"/></svg>
+                           <div class="sombra-suelo"></div>
+                        </div>
+                     `;
+                     reaccionarActor(escena.querySelector(".actor-pixel"));
+                  }
+
+                  if (pasoActual >= item.dialogos.length - 1) {
+                     mostrarBotonesFinales();
+                  }
+               };
+               return;
+            }
+
+            const [quien, frase] = paso;
+            hablanteEl.textContent = quien;
+            textoEl.textContent = `"${frase}"`;
+            actualizarEscenaPorPaso(quien, frase);
+
+            caja.style.animation = "none";
+            void caja.offsetWidth;
+            caja.style.animation = "reboteSuave 0.3s ease";
+
+            const esUltimo = pasoActual >= item.dialogos.length - 1;
+            indicadorEl.textContent = esUltimo ? "Fin de este diálogo ✓" : "Toca para continuar ➡";
+
+            if (esUltimo) {
+               mostrarBotonesFinales();
+            }
+         }
+
+         caja.onclick = () => {
+            const pasoActualObj = item.dialogos[pasoActual];
+            const esperandoInteraccion = typeof pasoActualObj === "object" && accionesEl.style.display === "flex";
+            if (esperandoInteraccion) return;
+
+            if (pasoActual < item.dialogos.length - 1) {
+               pasoActual++;
+               mostrarPasoRecuerdo();
+            }
+         };
+
+         mostrarPasoRecuerdo();
+      }
+
+      /* Escena propia de envidia de la plantita y regalo del oso con sombrero */
+      function abrirEscenaEnvidiaOso() {
+         ir("p3");
+         tokenBienvenida++;
+         saltarEscrituraActual = false;
+         limpiarPeleaTinkerBell();
+
+         const img = document.getElementById("imgHistoria");
+         if (img) {
+            img.classList.remove("quemado");
+            img.style.display = "none";
+            img.removeAttribute("src");
+         }
+
+         const elTitulo = document.getElementById("tituloHistoria");
+         if (elTitulo) elTitulo.innerText = "La envidia de la plantita y el oso 🧸";
+
+         const escena = document.getElementById("escenaMini");
+         if (escena) {
+            escena.classList.remove("escenario-navidad");
+         }
+
+         const dialogosEnvidia = [
+            {
+               quien: "🌿 Plantita",
+               texto: "A veces me da un poquito de envidia ver cómo todos tienen sus cosas y sus momentos especiales... y yo aquí, solo siendo una plantita.",
+               spritePlanta: "#sprite-planta-ojos-cerrados",
+               clasePlanta: "anim-ojos-cerrados"
+            },
+            {
+               quien: "🌿 Plantita",
+               texto: "¡Hasta los demás dibujos tienen sus detalles y yo nada! Qué injusticia ser solo una plantita en la maceta.",
+               spritePlanta: "#sprite-planta",
+               clasePlanta: "pixel-vivo"
+            }
+         ];
+
+         const cont = document.getElementById("listaDialogos");
+         cont.innerHTML = `
+            <div id="caja-dialogo-recuerdo" class="dialogo-intro" style="max-width: 520px; font-size: 0.98rem;">
+               <span id="hablante-recuerdo" class="nombre-hablante"></span>
+               <p id="texto-dialogo-recuerdo" style="margin: 4px 0 0;"></p>
+               <span id="indicador-recuerdo" class="indicador-clic">Toca para continuar ➡</span>
+            </div>
+            <div id="acciones-final-recuerdo" class="controles-fila" style="display: none; margin-top: 12px;"></div>
+         `;
+
+         const caja = document.getElementById("caja-dialogo-recuerdo");
+         const hablanteEl = document.getElementById("hablante-recuerdo");
+         const textoEl = document.getElementById("texto-dialogo-recuerdo");
+         const indicadorEl = document.getElementById("indicador-recuerdo");
+         const accionesEl = document.getElementById("acciones-final-recuerdo");
+
+         let idxPaso = 0;
+         let osoEntregado = false;
+         let plantaHref = "#sprite-planta-ojos-cerrados";
+         let plantaClase = "anim-ojos-cerrados";
+
+         function pintarEscena() {
+            if (!escena) return;
+            const osoHtml = osoEntregado ? `
+               <div class="actor-pixel" onclick="reaccionarActor(this)">
+                  <svg class="sprite-pixel salto-despertar pixel-vivo" width="84" height="84" viewBox="0 0 16 16"><use href="#sprite-oso-sombrero"/></svg>
+                  <div class="sombra-suelo"></div>
+               </div>
+            ` : "";
+
+            escena.innerHTML = `
+               <div class="actor-pixel" onclick="reaccionarActor(this)">
+                  <svg class="sprite-pixel ${plantaClase}" width="84" height="84" viewBox="0 0 16 16"><use href="${plantaHref}"/></svg>
+                  <div class="sombra-suelo"></div>
+               </div>
+               ${osoHtml}
+            `;
+         }
+
+         function mostrarBotonRegaloOso() {
+            if (osoEntregado) return;
+            accionesEl.style.display = "flex";
+            accionesEl.innerHTML = "";
+
+            const btnRegalo = document.createElement("button");
+            btnRegalo.type = "button";
+            btnRegalo.textContent = "🧸 Darle un oso de regalo";
+            btnRegalo.onclick = () => {
+               osoEntregado = true;
+               plantaHref = "#sprite-planta";
+               plantaClase = "anim-celebrar";
+
+               accionesEl.style.display = "none";
+               accionesEl.innerHTML = "";
+
+               pintarEscena();
+               lanzarDestellos("escenaMini", 9);
+
+               hablanteEl.textContent = "🌿 Plantita";
+               textoEl.textContent = "\"¡¿Un oso con sombrero para mí?! ¡Ya se me quitó toda la envidia, qué elegante se ve!\"";
+               indicadorEl.textContent = "Regalo entregado ✓";
+            };
+            accionesEl.appendChild(btnRegalo);
+         }
+
+         function mostrarPaso() {
+            const paso = dialogosEnvidia[idxPaso];
+            plantaHref = paso.spritePlanta;
+            plantaClase = paso.clasePlanta;
+
+            pintarEscena();
+            hablanteEl.textContent = paso.quien;
+            textoEl.textContent = `"${paso.texto}"`;
+
+            caja.style.animation = "none";
+            void caja.offsetWidth;
+            caja.style.animation = "reboteSuave 0.3s ease";
+
+            const esUltimo = idxPaso >= dialogosEnvidia.length - 1;
+            indicadorEl.textContent = esUltimo ? "Diálogos terminados — elige tu regalo 👇" : "Toca para continuar ➡";
+
+            if (esUltimo) {
+               mostrarBotonRegaloOso();
+            } else {
+               accionesEl.style.display = "none";
+               accionesEl.innerHTML = "";
+            }
+         }
+
+         caja.onclick = () => {
+            if (idxPaso < dialogosEnvidia.length - 1) {
+               idxPaso++;
+               mostrarPaso();
+            }
+         };
+
+         mostrarPaso();
       }
 
       function resetPelea() {
          golpes = 0;
+         ultimoGolpeCuervo = Date.now();
          document.getElementById("vidaCuervo").style.width = "100%";
-         document.getElementById("textoPelea").innerText = "Toca 5 veces.";
+         document.getElementById("textoPelea").innerText = "Golpes: 0 / 10 — ¡Ataca rápido o el cuervo lanzará fuego!";
          document.getElementById("finalPelea").style.display = "none";
+
          const planta = document.getElementById("spritePeleaPlanta");
          const cuervo = document.getElementById("spritePeleaCuervo");
-         if (planta) planta.classList.remove("anim-golpe-planta");
-         if (cuervo) cuervo.classList.add("anim-pelea");
+         if (planta) planta.classList.remove("anim-ataque-rapido", "anim-planta-golpeada");
+         if (cuervo) {
+            cuervo.classList.remove("anim-recibir-golpe", "anim-cuervo-ataca");
+            cuervo.classList.add("anim-cuervo-alerta");
+         }
+
+         clearInterval(timerContraataqueCuervo);
+         timerContraataqueCuervo = setInterval(() => {
+            const pantallaP4 = document.getElementById("p4");
+            if (!pantallaP4 || !pantallaP4.classList.contains("activa")) return;
+            if (golpes <= 0 || golpes >= 10) return;
+
+            if (Date.now() - ultimoGolpeCuervo > 1350) {
+               ultimoGolpeCuervo = Date.now();
+               golpes = Math.max(0, golpes - 1);
+               document.getElementById("vidaCuervo").style.width = (100 - golpes * 10) + "%";
+
+               if (cuervo) {
+                  cuervo.classList.remove("anim-cuervo-ataca");
+                  void cuervo.offsetWidth;
+                  cuervo.classList.add("anim-cuervo-ataca");
+               }
+               if (planta) {
+                  planta.classList.remove("anim-planta-golpeada");
+                  void planta.offsetWidth;
+                  planta.classList.add("anim-planta-golpeada");
+               }
+               lanzarFuegoCuervo();
+
+               document.getElementById("textoPelea").innerText =
+                  `🔥 ¡El Cuervo Dragón lanzó fuego y te quitó 1 golpe! Golpes: ${golpes} / 10`;
+            }
+         }, 700);
       }
 
       function golpearCuervo() {
-         if (golpes >= 5) return;
+         if (golpes >= 10) return;
          golpes++;
+         ultimoGolpeCuervo = Date.now();
 
          const planta = document.getElementById("spritePeleaPlanta");
          const cuervo = document.getElementById("spritePeleaCuervo");
          if (planta) {
-            planta.classList.remove("anim-golpe-planta");
+            planta.classList.remove("anim-ataque-rapido");
             void planta.offsetWidth;
-            planta.classList.add("anim-golpe-planta");
+            planta.classList.add("anim-ataque-rapido");
          }
+         if (cuervo) {
+            cuervo.classList.remove("anim-recibir-golpe");
+            void cuervo.offsetWidth;
+            cuervo.classList.add("anim-recibir-golpe");
+         }
+         lanzarDestellos("escenarioPelea", 6);
 
-         document.getElementById("vidaCuervo").style.width = (100 - golpes * 20) + "%";
-         document.getElementById("textoPelea").innerText = `Golpes: ${golpes} / 5`;
+         document.getElementById("vidaCuervo").style.width = (100 - golpes * 10) + "%";
+         document.getElementById("textoPelea").innerText = `Golpes: ${golpes} / 10`;
 
-         if (golpes >= 5) {
-            if (cuervo) cuervo.classList.remove("anim-pelea");
+         if (golpes >= 10) {
+            clearInterval(timerContraataqueCuervo);
+            if (cuervo) cuervo.classList.remove("anim-cuervo-alerta");
+            lanzarDestellos("escenarioPelea", 10);
             document.getElementById("finalPelea").style.display = "block";
          }
       }
 
       function svgFicha(tipo) {
          const href = tipo === "p" ? "#sprite-planta" : "#sprite-cuervo";
-         return `<svg class="sprite-pixel" width="46" height="46" viewBox="0 0 16 16"><use href="${href}"/></svg>`;
+         return `<svg class="sprite-pixel pixel-vivo" width="46" height="46" viewBox="0 0 16 16"><use href="${href}"/></svg>`;
       }
 
       function crearTablero() {
