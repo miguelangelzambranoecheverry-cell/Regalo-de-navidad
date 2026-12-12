@@ -1471,7 +1471,7 @@ button:active{
             titulo: "El inicio de la amistad y cierre navideño 🎄",
             foto: "inicio de la amistad.jpg",
             audioRecuerdo: "last-christmas.m4a",
-            sprites: ["sprite-planta-navidad"],
+            sprites: ["sprite-planta-navidad", "sprite-luna"],
             dialogos: [
                ["Recuerdo", "En mi opinión este es el recuerdo más importante: la primera vez que nos conocimos y empezó esta aventura de amistad a distancia."],
                ["🌿 Plantita", "¡Oh, qué hermoso comienzo de esta amistad! Me hacen llorar... *saca un trapo para secarse las lagrimas*."],
@@ -2052,24 +2052,24 @@ button:active{
                lunaVisible = false;
             }
 
-
+            const acercarALuna = textoMinuscula.includes("amistad que aceptar")
 
             escena.innerHTML = item.sprites.map(sp => {
                const esCuervo = sp.includes("cuervo");
                const esPregunta = sp.includes("pregunta");
                const esLuna = sp.includes("luna");
 
-               if (esLuna && !lunaVisible) return "";
-
+             
                if (esPregunta && !preguntaVisible) return "";
+               if (esLuna && !lunaVisible) return "";
 
                let claseAnim = (esCuervo || esLuna) ? "anim-flotar" : "pixel-vivo";
                let claseActor = (esCuervo || esLuna) ? "en-aire" : "";
 
-               if (debeBailar && !esCuervo) {
+               if (debeBailar && !esCuervo && !esLuna) {
                   claseAnim = "anim-bailar";
                   claseActor = "bailando";
-               } else if (!esPlantaHablando && !esCuervo && item.bailar) {
+               } else if (!esPlantaHablando && !esCuervo && !esLuna && item.bailar) {
                   claseAnim = "pixel-vivo";
                   claseActor = "";
                } else if (sp.includes("ojos-cerrados")) {
