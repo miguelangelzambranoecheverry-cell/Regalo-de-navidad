@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Carta de Navidad para Yuliana 🎄</title>
+<title>Carta de Navidad para Starlyst 🎄</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family: "Segoe UI",sans-serif;}
 html, body{
@@ -544,14 +544,14 @@ button:active{
 }
 
 .anim-cuervo-alerta{
-    animation: alertaCuervo 0.55s steps(3, end) infinite;
+    animation: alertaCuervo 0.45s steps(3, end) infinite;
     transform-origin: center center;
     will-change: transform;
 }
 @keyframes alertaCuervo{
     0%{ transform: translate3d(0, 0, 0) rotate(0deg); }
-    33%{ transform: translate3d(4px, -3px, 0) rotate(4deg); }
-    66%{ transform: translate3d(-3px, 2px, 0) rotate(-3deg); }
+    33%{ transform: translate3d(5px, -3px, 0) rotate(5deg); }
+    66%{ transform: translate3d(-4px, 2px, 0) rotate(-4deg); }
     100%{ transform: translate3d(0, 0, 0) rotate(0deg); }
 }
 
@@ -578,24 +578,24 @@ button:active{
 }
 
 .anim-cuervo-ataca{
-    animation: cuervoAtaca 0.42s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    animation: cuervoAtaca 0.38s cubic-bezier(0.22, 1, 0.36, 1) !important;
     will-change: transform;
 }
 @keyframes cuervoAtaca{
     0%{ transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
-    35%{ transform: translate3d(-26px, 4px, 0) scale(1.14, 0.94) rotate(-10deg); }
+    35%{ transform: translate3d(-30px, 5px, 0) scale(1.18, 0.92) rotate(-12deg); }
     70%{ transform: translate3d(6px, -2px, 0) scale(0.98, 1.03); }
     100%{ transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
 }
 
 .anim-planta-golpeada{
-    animation: plantaGolpeada 0.36s steps(2, end) !important;
+    animation: plantaGolpeada 0.34s steps(2, end) !important;
     will-change: transform;
 }
 @keyframes plantaGolpeada{
     0%{ transform: translate3d(0, 0, 0) rotate(0deg); }
-    30%{ transform: translate3d(-10px, 2px, 0) rotate(-8deg); }
-    65%{ transform: translate3d(6px, 0, 0) rotate(5deg); }
+    30%{ transform: translate3d(-12px, 3px, 0) rotate(-9deg); }
+    65%{ transform: translate3d(7px, 0, 0) rotate(6deg); }
     100%{ transform: translate3d(0, 0, 0) rotate(0deg); }
 }
 
@@ -653,15 +653,17 @@ button:active{
 }
 .controles-fila{display: flex;gap:10px;justify-content: center;flex-wrap:wrap;margin-top: 10px;}
 
-/* Cortina roja final */
+/* Cortina roja final, sobre cerrado y carta */
 .cortina{
    position: fixed;inset: 0;z-index: 50;
    display: none;align-items: center;justify-content: center;
+   padding: 16px;
+   overflow-y: auto;
 }
 
 .cortina.visible{display: flex;}
 .panel-cortina{
-   position: absolute;top: 0;bottom: 0;width: 50%;
+   position: fixed;top: 0;bottom: 0;width: 50%;
    background: linear-gradient(90deg,#7f0000,#c62828,#8e0000);
    transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1);
    will-change: transform;
@@ -671,8 +673,12 @@ button:active{
 .panel-cortina.derecha{right: 0; transform: translateX(100%);}
 .cortina.cerrada .panel-cortina.izquierda,
 .cortina.cerrada .panel-cortina.derecha{transform: translateX(0)}
+
 .texto-fin{
    position: relative;z-index: 2;text-align: center;
+   width: 100%;
+   max-width: 540px;
+   margin: auto;
    opacity: 0;
    transform: translateY(12px);
    transition: opacity .85s ease .95s, transform .85s cubic-bezier(0.22, 1, 0.36, 1) .95s;
@@ -682,8 +688,69 @@ button:active{
    opacity: 1;
    transform: translateY(0);
 }
-.texto-fin h2{font-size: 2rem;color: #ffe082;margin-bottom: 8px;}
-.texto-fin p{font-size: 2.4rem;font-weight:bold;letter-spacing: 6px;margin-bottom: 16px;}
+.texto-fin h2{font-size: 1.8rem;color: #ffe082;margin-bottom: 10px;}
+
+.sobre-cerrado{
+   margin: 14px auto;
+   max-width: 340px;
+   padding: 22px 18px;
+   border-radius: 14px;
+   background: linear-gradient(145deg, #fff8e1, #ffe082);
+   color: #3e2723;
+   border: 3px solid #ffb300;
+   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+   cursor: pointer;
+   transition: transform 0.2s ease, box-shadow 0.2s ease;
+   animation: latidoSobre 1.6s ease-in-out infinite;
+}
+.sobre-cerrado:hover{
+   transform: translateY(-3px) scale(1.02);
+}
+@keyframes latidoSobre{
+   0%, 100%{ transform: scale(1); }
+   50%{ transform: scale(1.03); }
+}
+.icono-sobre{
+   font-size: 48px;
+   display: block;
+   margin-bottom: 6px;
+}
+.titulo-sobre{
+   font-weight: bold;
+   font-size: 1.05rem;
+   color: #4e342e;
+}
+.sub-sobre{
+   font-size: 0.85rem;
+   color: #6d4c41;
+   margin-top: 4px;
+}
+
+.carta-navidad-box{
+   margin: 12px auto 16px;
+   padding: 20px;
+   border-radius: 14px;
+   background: rgba(15, 23, 42, 0.94);
+   border: 2px solid #ffd54f;
+   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+   text-align: left;
+   animation: aparecerDialogo 0.4s ease;
+}
+.carta-navidad-box p{
+   color: #f8fafc;
+   font-size: 0.96rem;
+   line-height: 1.62;
+   margin: 0 0 12px;
+}
+.carta-navidad-box p:last-child{
+   margin-bottom: 0;
+}
+.firma-carta{
+   margin-top: 10px;
+   color: #ffe082 !important;
+   font-weight: bold;
+   text-align: right;
+}
 
 #zonaPeleaTinker {
    max-width: 420px;
@@ -827,6 +894,97 @@ button:active{
       transition-duration: 0.01ms !important;
    }
 }
+
+/* Animaciones base de la mascota */
+@keyframes lenguaGato {
+   0%, 70%, 100% {opacity: 0; }
+   75%, 95% {opacity: 1;}
+}
+
+@keyframes colaGato {
+   0%, 100% {transform: translateY(0);}
+   50% {transform: translateY(-1px);}
+}
+
+@keyframes colaPerro {
+   0%, 100% { transform: translateX(0) translateY(0);}
+   50% { transform: translateX(1px) translateY(1px);}
+}
+
+@keyframes saltoPerro {
+   0%, 80%, 100% {transform:translateY(0);}
+   55%, 95% {transform:translateY(-2px);}
+}
+
+@keyframes preguntaFlota {
+   0%, 100% { transform: translateY(0);}
+   50% {transform: translateY(-2px);}
+}
+
+.anim-lengua {
+   animation: lenguaGato 3.2s steps(1) infinite;
+}
+
+.anim-cola-gato {
+   animation: colaGato 1.4s steps(1) infinite;
+}
+
+.anim-cola-perro {
+   animation: colaPerro .45s steps(1) infinite;
+}
+
+.anim-salto-perro {
+   animation: saltoPerro 2.6s steps(1) infinite;
+}
+
+/* Estado jugando/durmiendo de las mascotas */
+@keyframes perroGiraMaceta {
+   0%, 100% {transform: translateX(0) translateY(0);}
+   25% { transform: translateX(-6px) translateY(-2px);}
+   50% { transform: translateX(0) translateY(-3px);}
+   75% { transform: translateX(6px) translateY(-2px);}
+}
+
+@keyframes gatoDormido {
+   0%, 100% {transform: scaleY(0.82) translateY(3px);}
+   50%{ transform: scaleY(0.78) translateY(4px);}
+}
+
+@keyframes zzRetro {
+   0%, 100% { opacity: 0; transform: translateY(0);}
+   50% {opacity: 1; transform: translateY(-3px);}
+}
+
+.estado-jugando #sprite-gato {
+   transform-origin: bottom center;
+   animation: gatoDormido 1.6s steps(1) infinite;
+}
+
+.estado-jugando #gato-zzz {
+   display: block;
+   animation: zzzRetro 1.4s steps(1) infinite;
+}
+
+/* Signo de pregunta y ojos cerrados (IG Edición) */
+@keyframes preguntaEntra {
+   0% {opacity: 0; transform: translateY(-6px);}
+   100% {opacity: 1; transform: translateY(0);}
+}
+
+@keyframes pensandoOjos {
+   0%, 100% { transform: translateY(0);}
+   50% {transform: translateY(-1px);}
+}
+
+.signo-pregunta {
+   display: inline-block;
+   animation: preguntaEntra 0.35s steps(1) forwards, preguntaFlota 1.1s steps(1) 0.35s infinite;
+}
+
+.ojos-pensando {
+   display: inline-block;
+   animation: pensandoOjos 1.2s steps(1) infinite;
+}
 </style>
 </head>
 <body>
@@ -943,6 +1101,83 @@ button:active{
             <rect x="5" y="13" width="2" height="2" fill="#795548"/>
             <rect x="9" y="13" width="2" height="2" fill="#795548"/>
          </g>
+
+         <g id="sprite-pregunta">
+            <rect x="6" y="3" width="4" height="1" fill="#ffd166"/>
+            <rect x="5" y="4" width="1" height="2" fill="#ffd166"/>
+            <rect x="10" y="4" width="1" height="2" fill="#ffd166"/>
+            <rect x="9" y="6" width="1" height="1" fill="#ffd166"/>
+            <rect x="8" y="7" width="1" height="2" fill="#ffd166"/>
+            <rect x="8" y="10" width="1" height="1" fill="#ffd166"/>
+         </g>
+
+         <!-- Gatica calico (16x16) -->
+         <g id="sprite-gato">
+            <rect x="2" y="1" width="2" height="2" fill="#4a423d"/>
+            <rect x="11" y="1" width="2" height="2" fill="#f5f5f5"/>
+            <rect x="3" y="2" width="1" height="1" fill="#e88b9c"/>
+            <rect x="12" y="2" width="1" height="1" fill="#e88b9c"/>
+
+            <rect x="2" y="3" width="11" height="6" fill="#f5f5f5"/>
+            <rect x="3" y="3" width="3" height="2" fill="#4a423d"/>
+            <rect x="7" y="3" width="2" height="3" fill="#d97b38"/>
+            <rect x="10" y="3" width="3" height="2" fill="#5c534c"/>
+
+            <rect x="4" y="6" width="1" height="1" fill="#4f8a4b"/>
+            <rect x="10" y="6" width="1" height="1" fill="#4f8a4b"/>
+            <rect x="7" y="7" width="1" height="1" fill="#e88b9c"/>
+            <rect class="anim-lengua" x="7" y="8" width="1" height="1" fill="#ff7597"/>
+
+            <rect x="3" y="9" width="9" height="5" fill="#f5f5f5"/>
+            <rect x="9" y="9" width="3" height="4" fill="#4a423d"/>
+            <rect x="10" y="11" width="2" height="1" fill="#d97b38"/>
+
+            <rect x="4" y="14" width="2" height="1" fill="#f5f5f5"/>
+            <rect x="9" y="14" width="2" height="1" fill="#f5f5f5"/>
+
+            <g class="anim-cola-gato">
+               <rect x="12" y="11" width="2" height="2" fill="#4a423d"/>
+               <rect x="13" y="9" width="1" height="2" fill="#d97b38"/>
+            </g>
+         </g>
+
+         <!-- Perrito dorado (16x16) -->
+         <g id="sprite-perro">
+            <rect x="4" y="2" width="8" height="6" fill="#c98a4b"/>
+            <rect x="3" y="3" width="1" height="4" fill="#a86d34"/>
+            <rect x="12" y="3" width="1" height="4" fill="#a86d34"/>
+            <rect x="5" y="4" width="1" height="1" fill="#1e1916"/>
+            <rect x="10" y="4" width="1" height="1" fill="#1e1916"/>
+            <rect x="6" y="5" width="4" height="3" fill="#f0dfc8"/>
+            <rect x="7" y="5" width="2" height="1" fill="#2b2420"/>
+            <rect x="4" y="8" width="8" height="6" fill="#c98a4b"/>
+            <rect x="6" y="8" width="4" height="5" fill="#f0dfc8"/>
+            <rect x="5" y="14" width="2" height="1" fill="#f0dfc8"/>
+            <rect x="9" y="14" width="2" height="1" fill="#f0dfc8"/>
+            <rect class="anim-cola-perro" x="12" y="11" width="2" height="2" fill="#c98a4b"/>
+         </g>
+
+         <!--Logo de la luna(version pixel art sin marca)-->
+         <g id="sprite-luna">
+            <!--Fondo espacio-->
+            <rect x="1" y="1" width="14" height="14" rx="2" fill="#141829"/>
+            <!--Estrellas -->
+            <rect x="3" y="3" width="1" height="1" fill="#ffd54f"/>
+            <rect x="12" y="2" width="1" height="1" fill="#ffd54f"/>
+            <rect x="13" y="5" width="1" height="1" fill="#ffffff"/>
+            <rect x="2" y="7" width="1" height="1" fill="#90caf9"/>
+            <!-- Lunita creciente dorada (con carita sutil) -->
+             <rect x="7" y="2" width="3" height="1" fill="#ffd54f"/>
+             <rect x="6" y="3" width="2" height="1" fill="#ffe082"/>
+             <rect x="6" y="4" width="2" height="2" fill="#ffd54f"/>
+             <rect x="6" y="6" width="2" height="1" fill="#ffe082"/>
+             <rect x="7" y="7" width="3" height="1" fill="#ffb300"/>
+             <!--Superficie lunar gris abajo-->
+             <rect x="3" y="11" width="10" height="4" fill="#b0bec5"/>
+             <rect x="5" y="10" width="6" height="1" fill="#cfd8dc"/>
+             <rect x="5" y="12" width="2" height="1" fill="#78909c"/>
+             <rect x="10" y="13" width="2" height="1" fill="#78909c"/>
+         </g>
       </defs>
    </svg>
 
@@ -992,6 +1227,7 @@ button:active{
 
       <div class="controles-fila">
          <button type="button" class="btn-sec" onclick="abrirEscenaEnvidiaOso()">🧸 Escena de la plantita y el oso</button>
+         <button type="button" class="btn-sec" onclick="abrirEscenaMascotas()">🐾 Escenas de las mascotas</button>
          <button onclick="ir('p6')">Ir al cierre navideño 🎅</button>
          <button class="btn-sec" onclick="ir('p1')">Cerrar pétalo</button>
       </div>
@@ -1053,7 +1289,7 @@ button:active{
       <div class="dialogo"><b>🌿 Plantita:</b> "¡No podrás! ¡Mi escudo de raíces y tentáculos nos protege! 🌿"</div>
       <div class="barra"><div id="vidaCuervo"></div></div>
       <button onclick="golpearCuervo()">¡DEFENDER Y ATACAR! 🌿</button>
-      <p id="textoPelea">Golpes: 0 / 10 — ¡Ataca rápido o el cuervo lanzará fuego!</p>
+      <p id="textoPelea">Golpes: 0 / 10 — ¡No pares de tocar o el cuervo atacará con fuego!</p>
 
       <div id="finalPelea" style="display: none; margin-top: 14px;">
          <div class="dialogo"><b>Cuervo Dragón:</b> "Perdón... tu defensa es muy fuerte, no quise quemar nuestro recuerdo."</div>
@@ -1078,7 +1314,7 @@ button:active{
    <!-- 5: TRES EN RAYA -->
    <section id="p5" class="pantalla">
       <h1>🎮 Tres en Raya con la plantita 🎮</h1>
-      <div class="dialogo"><b>🌿 Plantita:</b> "¡Vamos a jugar, Yuliana! Tú eres la plantita y jugamos contra el cuervo."</div>
+      <div class="dialogo"><b>🌿 Plantita:</b> "¡Vamos a jugar, Starlyst! Tú eres la plantita y jugamos contra el cuervo."</div>
       <p id="turno">Te toca a ti (plantita)</p>
       <div class="tablero" id="tablero"></div>
       <p id="resultado" style="font-weight: bold; color: #ffe082;"></p>
@@ -1090,7 +1326,7 @@ button:active{
 
    <!-- 6: CIERRE NAVIDEÑO -->
    <section id="p6" class="pantalla">
-      <h1>🎄 ¡Feliz Navidad, Yuliana! 🎄</h1>
+      <h1>🎄 ¡Feliz Navidad, Starlyst! 🎄</h1>
       <div id="escenaNavidad" class="escenario-pixel escenario-navidad">
          <div class="actor-pixel en-aire" onclick="reaccionarActor(this)">
             <svg class="sprite-pixel anim-flotar" width="70" height="70" viewBox="0 0 16 16"><use href="#sprite-duende"/></svg>
@@ -1105,21 +1341,33 @@ button:active{
             <div class="sombra-suelo"></div>
          </div>
       </div>
-      <div class="dialogo"><b>🌿 Plantita:</b> "Este primer pétalo brillaba porque guardaba todos esos recuerdos, y los otros 4 esperan los que vengan. ¡Feliz Navidad, Yuliana!"</div>
+      <div class="dialogo"><b>🌿 Plantita:</b> "Este primer pétalo brillaba porque guardaba todos esos recuerdos, y los otros 4 esperan los que vengan. ¡Feliz Navidad, Starlyst!"</div>
       <div class="controles-fila">
          <button onclick="cerrarCortinaFinal()">Cerrar telón 🎭</button>
          <button class="btn-sec" onclick="ir('p1')">Volver a la flor</button>
       </div>
    </section>
 
-   <!-- CORTINA ROJA FINAL -->
+   <!-- CORTINA ROJA FINAL CON SOBRE CERRADO Y CARTA -->
    <div id="cortinaFinal" class="cortina">
       <div class="panel-cortina izquierda"></div>
       <div class="panel-cortina derecha"></div>
-      <div class="texto-fin">
-         <h2>🎄 Feliz Navidad, Yuliana 🎄</h2>
-         <p>FIN</p>
-         <button onclick="reiniciarTodo()">Volver a empezar</button>
+      <div id="contenidoFin" class="texto-fin">
+         <h2>🎄 Feliz Navidad, Starlyst 🎄</h2>
+
+         <div id="sobreCartaFinal" class="sobre-cerrado" onclick="abrirSobreFinal()">
+            <span class="icono-sobre">✉️</span>
+            <div class="titulo-sobre">Tienes una carta de Navidad</div>
+            <div class="sub-sobre">Toca el sobre para abrirla ✨</div>
+         </div>
+
+         <div id="cartaAbiertaFinal" class="carta-navidad-box" style="display: none;">
+            <p>Feliz Navidad, Starlyst. Espero que te haya gustado esta carta que tenía planeada desde el mes pasado, jajaja. La hice con ayuda de la IA porque no sé programar ni qué código poner; yo tenía las ideas y la historia... bueno, ya me estoy extendiendo mucho.</p>
+            <p>Te deseo una gran Feliz Navidad y sé que todas tus luchas internas las podrás vencer en un gran futuro. Siempre te deseo que tus metas se cumplan, que sigas adelante y que te pasen cosas buenas. Aunque no lo admita mucho, uno de mis deseos de fin de año es que nuestra amistad dure muchos años. También lo lamento cuando tenemos esos problemas y he dicho cosas que no pienso; de verdad lo lamento, pero bueno, esos son mis deseos para ti.</p>
+            <p class="firma-carta">🎄 Feliz Navidad y mis mejores deseos para este fin de año</p>
+         </div>
+
+         <button id="btnReiniciarFinal" style="display: none;" onclick="reiniciarTodo()">Volver a empezar 🔄</button>
       </div>
    </div>
 
@@ -1210,10 +1458,13 @@ button:active{
          {
             titulo: "Primera vez en IG con música y foto 🎵",
             foto: "foto musical ig.jpg",
-            sprites: ["sprite-planta-ojos-cerrados"],
+            sprites: ["sprite-planta-ojos-cerrados", "sprite-pregunta"],
             dialogos: [
-               ["Recuerdo", "La primera vez que publiqué algo en IG con mi foto y música contigo fue por un video que viste, y ahí se notó que editar no era mi fuerte."],
-               ["🌿 Plantita", "¡Qué bonito! Aunque sigo con mi duda existencial de por qué en tantos videos conjuntos meten actores famosos."]
+               ["Recuerdo", "La primera vez que publique algo en IG con mi foto y musica con alguien eras tu; no se por que se te ocurrio hacerlo... ah, cierto, fue por un video que viste. Ademas, con esto se vio que mis habilidades  de editar no eran tan buenas, jajajajajaa."],
+               ["🌿 Plantita", "Qué bonito, aunque no entiendo por que las amistades o parejas que hacen videos en conjunto tienen que poner la imagen de un actor famoso; es una duda existencial que no entendere."],
+               ["Narrador", "Un signo de pregunta llega y quiere resolver tu duda existencial."],
+               ["🌿Plantita (pensado con los ojos cerrados)", "No, gracias."],
+               ["Narrador", "El signo de pregunta dice <<ok>> y se va de la vista de los demas."]
             ]
          },
          {
@@ -1223,14 +1474,17 @@ button:active{
             sprites: ["sprite-planta-navidad"],
             dialogos: [
                ["Recuerdo", "En mi opinión este es el recuerdo más importante: la primera vez que nos conocimos y empezó esta aventura de amistad a distancia."],
-               ["🌿 Plantita", "¡Oh, qué hermoso comienzo de esta amistad! Me hacen llorar de la emoción."],
-               ["🌿 Plantita", "Estos han sido todos los recuerdos de este primer pétalo; los demás pétalos esperan más historias. ¡Feliz Navidad, Yuliana!"]
+               ["🌿 Plantita", "¡Oh, qué hermoso comienzo de esta amistad! Me hacen llorar... *saca un trapo para secarse las lagrimas*."],
+               ["Narrador", "Secandose las lagrimas, la plantita comienza a aplaudir y aparece el logo de la luna del inicio."],
+               ["🌿Plantita", "¡Hey! ¿No tendras una amistad o alguien para esta hermosa planta? ¡Ehh, ehhh!"],
+               ["🌿 Plantita", "Estos han sido todos los recuerdos de este primer pétalo; los demás pétalos esperan más historias."],
+               ["🌿Plantita", "¿y te preguntaras por que este petalo brillaba mas que los otros?, Es porque los demas estan vacios; son pentalos que estaran esperando llenarse a medida que pase nuestra amistad, aunque haya momentos malos, pero lo importante es que la pasemos bine. ¡Feliz Navidad, Starlyst"]
             ]
          }
       ];
 
       const guionIntro = [
-         "Bienvenida, Yuliana, a la carta de Navidad... bueno, esto ya no debería llamarse carta.",
+         "Bienvenida, Starlyst, a la carta de Navidad... bueno, esto ya no debería llamarse carta.",
          "¿Cómo sé tu nombre? Pues tu amigo me estuvo hablando de ti, jajaja. No me creas.",
          "Sé que soy un narrador que está programado para decirte esto.",
          "No te entretengo más...",
@@ -1287,19 +1541,18 @@ button:active{
       function lanzarDestellos(contenedorId, cantidad = 7) {
          lanzarDestellosElemento(document.getElementById(contenedorId), cantidad);
       }
-
       function lanzarFuegoCuervo() {
          const escenario = document.getElementById("escenarioPelea");
          if (!escenario) return;
          const llamas = ["🔥", "💥", "⚡", "🔥"];
-         for (let i = 0; i < 5; i++) {
+         for (let i = 0; i < 6; i++) {
             const span = document.createElement("span");
             span.className = "destello";
             span.textContent = llamas[i % llamas.length];
             span.style.left = "45%";
             span.style.top = "45%";
-            span.style.setProperty("--dx", `${-18 - Math.floor(Math.random() * 24)}px`);
-            span.style.setProperty("--dy", `${-14 + Math.floor(Math.random() * 28)}px`);
+            span.style.setProperty("--dx", `${-22 - Math.floor(Math.random() * 28)}px`);
+            span.style.setProperty("--dy", `${-18 + Math.floor(Math.random() * 36)}px`);
             escenario.appendChild(span);
             setTimeout(() => span.remove(), 950);
          }
@@ -1363,7 +1616,7 @@ button:active{
          {
             quien: "🌿 Plantita",
             sprite: "#sprite-planta",
-            texto: "¡Hola, hola! Eres Yuliana, ¿verdad? ¡Qué alegría verte! Como te dijo el narrador, yo seré quien te guíe en esta mini aventura."
+            texto: "¡Hola, hola! Eres Starlyst, ¿verdad? ¡Qué alegría verte! Como te dijo el narrador, yo seré quien te guíe en esta mini aventura."
          },
          {
             quien: "🌿 Plantita",
@@ -1775,17 +2028,43 @@ button:active{
          const accionesEl = document.getElementById("acciones-final-recuerdo");
 
          let pasoActual = 0;
+         let preguntaVisible = false;
+         let lunaVisible = false;
 
          function actualizarEscenaPorPaso(quien, frase) {
             if (!escena || !Array.isArray(item.sprites) || item.sprites.length === 0) return;
 
             const esPlantaHablando = quien.toLowerCase().includes("plantita");
             const debeBailar = item.bailar && esPlantaHablando && frase.toLowerCase().includes("muevo");
+            const textoMinuscula = String(frase || "").toLowerCase();
+
+            if (textoMinuscula.includes("signo de pregunta") || textoMinuscula.includes("duda existencial")) {
+               preguntaVisible = true;
+            }
+            if (textoMinuscula.includes("se va")) {
+               preguntaVisible = false;
+            }
+
+            if (textoMinuscula.includes("logo de la luna") || textoMinuscula.includes("amistad que aceptar")) {
+               lunaVisible = true;
+            }
+            if (textoMinuscula.includes("todos los recuerdos")) {
+               lunaVisible = false;
+            }
+
+
 
             escena.innerHTML = item.sprites.map(sp => {
                const esCuervo = sp.includes("cuervo");
-               let claseAnim = esCuervo ? "anim-flotar" : "pixel-vivo";
-               let claseActor = esCuervo ? "en-aire" : "";
+               const esPregunta = sp.includes("pregunta");
+               const esLuna = sp.includes("luna");
+
+               if (esLuna && !lunaVisible) return "";
+
+               if (esPregunta && !preguntaVisible) return "";
+
+               let claseAnim = (esCuervo || esLuna) ? "anim-flotar" : "pixel-vivo";
+               let claseActor = (esCuervo || esLuna) ? "en-aire" : "";
 
                if (debeBailar && !esCuervo) {
                   claseAnim = "anim-bailar";
@@ -1988,108 +2267,256 @@ button:active{
             `;
          }
 
-         function mostrarBotonRegaloOso() {
-            if (osoEntregado) return;
-            accionesEl.style.display = "flex";
+         function mostrarPasoEnvidia() {
+            if (!document.getElementById("caja-dialogo-recuerdo")) return;
+            accionesEl.style.display = "none";
             accionesEl.innerHTML = "";
 
-            const btnRegalo = document.createElement("button");
-            btnRegalo.type = "button";
-            btnRegalo.textContent = "🧸 Darle un oso de regalo";
-            btnRegalo.onclick = () => {
-               osoEntregado = true;
-               plantaHref = "#sprite-planta";
-               plantaClase = "anim-celebrar";
-
-               accionesEl.style.display = "none";
-               accionesEl.innerHTML = "";
-
+            if (!osoEntregado && idxPaso < dialogosEnvidia.length) {
+               const d = dialogosEnvidia[idxPaso];
+               plantaHref = d.spritePlanta;
+               plantaClase = d.clasePlanta;
                pintarEscena();
-               lanzarDestellos("escenaMini", 9);
+               reaccionarActor(escena.querySelector(".actor-pixel"));
 
+               hablanteEl.textContent = d.quien;
+               textoEl.textContent = `"${d.texto}"`;
+               indicadorEl.textContent = idxPaso < dialogosEnvidia.length - 1
+                  ? "Toca para continuar ➡"
+                  : "Toca para ver qué pasa 🎁";
+               return;
+            }
+
+            if (!osoEntregado) {
                hablanteEl.textContent = "🌿 Plantita";
-               textoEl.textContent = "\"¡¿Un oso con sombrero para mí?! ¡Ya se me quitó toda la envidia, qué elegante se ve!\"";
-               indicadorEl.textContent = "Regalo entregado ✓";
-            };
-            accionesEl.appendChild(btnRegalo);
+               textoEl.textContent = '"¡Ojalá alguien me trajera un regalo o un detalle bien bonito a mí también!"';
+               indicadorEl.textContent = "Toca el botón para darle el oso 🧸";
+
+               accionesEl.style.display = "flex";
+               accionesEl.innerHTML = `
+                  <button type="button" id="btnDarOso" onclick="event.stopPropagation(); entregarOsoPlanta();">
+                     🧸 Darle un oso con sombrero
+                  </button>
+               `;
+
+               window.entregarOsoPlanta = function() {
+                  if (osoEntregado) return;
+                  osoEntregado = true;
+                  plantaHref = "#sprite-planta";
+                  plantaClase = "anim-celebrar";
+                  pintarEscena();
+                  lanzarDestellos("escenaMini", 8);
+
+                  accionesEl.style.display = "none";
+                  accionesEl.innerHTML = "";
+
+                  hablanteEl.textContent = "🌿 Plantita";
+                  textoEl.textContent = '"¡¿En serio es para mí?! ¡Un osito con sombrero navideño! ¡Ya no tengo envidia, es el mejor detalle!"';
+                  indicadorEl.textContent = "Fin de la escena ✨";
+               };
+               return;
+            }
+
+            hablanteEl.textContent = "🌿 Plantita";
+            textoEl.textContent = '"¡Gracias por el osito, ahora sí estoy más que contenta!"';
+            indicadorEl.textContent = "Fin de la escena ✨";
+         }
+
+         caja.onclick = () => {
+            if (!osoEntregado && idxPaso < dialogosEnvidia.length - 1) {
+               idxPaso++;
+               mostrarPasoEnvidia();
+            } else if (!osoEntregado && idxPaso === dialogosEnvidia.length - 1) {
+               idxPaso++;
+               mostrarPasoEnvidia();
+            }
+         };
+
+         mostrarPasoEnvidia();
+      }
+
+      /* Escena de las mascotas (gatita calico y perrito dorado) */
+         function abrirEscenaMascotas() {
+         ir("p3");
+         tokenBienvenida++;
+         saltarEscrituraActual = false;
+         limpiarPeleaTinkerBell();
+
+         const img = document.getElementById("imgHistoria");
+         if (img) {
+            img.classList.remove("quemado");
+            img.style.display = "none";
+            img.removeAttribute("src");
+         }
+
+         const elTitulo = document.getElementById("tituloHistoria");
+         if (elTitulo) elTitulo.innerText = "Mascotas de tu amiga 🐾";
+
+         const escena = document.getElementById("escenaMini");
+         if (escena) {
+            escena.classList.remove("escenario-navidad", "estado-jugando");
+            escena.innerHTML = `
+               <div class="actor-pixel" onclick="reaccionarActor(this)">
+                  <svg id="svgMascotaPlanta" class="sprite-pixel pixel-vivo" width="84" height="84" viewBox="0 0 16 16"><use id="usoMascotaPlanta" href="#sprite-planta"/></svg>
+                  <div class="sombra-suelo"></div>
+               </div>
+               <div class="actor-pixel" onclick="reaccionarActor(this)">
+                  <svg id="svgMascotaGato" class="sprite-pixel pixel-vivo" width="84" height="84" viewBox="0 0 16 16"><use href="#sprite-gato"/></svg>
+                  <div class="sombra-suelo"></div>
+               </div>
+               <div class="actor-pixel" onclick="reaccionarActor(this)">
+                  <svg id="svgMascotaPerro" class="sprite-pixel anim-salto-perro" width="84" height="84" viewBox="0 0 16 16"><use href="#sprite-perro"/></svg>
+                  <div class="sombra-suelo"></div>
+               </div>
+            `;
+         }
+
+         const pasosMascotas = [
+            {
+               quien: "Recuerdo",
+               texto: "Puse a tus dos mascotas que tanto me alegran el día a día; espero que no te moleste haberlos puesto.",
+               spritePlanta: "#sprite-planta",
+               accionExtra: "normal"
+            },
+            {
+               quien: "🌿 Plantita",
+               texto: "¡Sí que son hermosas tus mascotas, qué monada!",
+               spritePlanta: "#sprite-planta",
+               accionExtra: "alegre"
+            },
+            {
+               quien: "Narrador",
+               texto: "El perro gira alrededor de la plantita lamiendo su maceta, mientras el gato se acuesta a dormir.",
+               spritePlanta: "#sprite-planta-ojos-cerrados",
+               accionExtra: "jugando-durmiendo"
+            },
+            {
+               quien: "🌿 Plantita",
+               texto: "Bueno, por lo menos tengo dos mascotas artificiales que me acompañarán en este recuerdo.",
+               spritePlanta: "#sprite-planta-ojos-cerrados",
+               accionExtra: "jugando-durmiendo"
+            }
+         ];
+
+         const cont = document.getElementById("listaDialogos");
+         cont.innerHTML = `
+            <div id="caja-dialogo-recuerdo" class="dialogo-intro" style="max-width: 520px; font-size: 0.98rem;">
+               <span id="hablante-recuerdo" class="nombre-hablante"></span>
+               <p id="texto-dialogo-recuerdo" style="margin: 4px 0 0;"></p>
+               <span id="indicador-recuerdo" class="indicador-clic">Toca para continuar ➡</span>
+            </div>
+            <div id="cierre-mascotas" class="controles-fila" style="display: none; margin-top: 12px;">
+               <button type="button" class="btn-sec" onclick="ir('p2')">Volver a mini fotos ✨</button>
+            </div>
+         `;
+
+         const caja = document.getElementById("caja-dialogo-recuerdo");
+         const hablanteEl = document.getElementById("hablante-recuerdo");
+         const textoEl = document.getElementById("texto-dialogo-recuerdo");
+         const indicadorEl = document.getElementById("indicador-recuerdo");
+         const cierreEl = document.getElementById("cierre-mascotas");
+         let paso = 0;
+
+         function aplicarAccionVisual(accion) {
+            const svgPerro = document.getElementById("svgMascotaPerro");
+            const usoPlanta = document.getElementById("usoMascotaPlanta");
+            const actual = pasosMascotas[paso];
+
+            if (usoPlanta && actual.spritePlanta) {
+               usoPlanta.setAttribute("href", actual.spritePlanta);
+            }
+
+            if (escena) {
+               escena.classList.toggle("estado-jugando", accion === "jugando-durmiendo");
+            }
+
+            if (svgPerro) {
+               svgPerro.classList.remove("anim-salto-perro");
+               if (accion === "jugando-durmiendo") {
+                  svgPerro.style.animation = "perroGiraMaceta 1.3s ease-in-out infinite";
+               } else {
+                  svgPerro.style.animation = "";
+                  svgPerro.classList.add("anim-salto-perro");
+               }
+            }
+
+            if (accion === "alegre" && escena) {
+               lanzarDestellosElemento(escena, 5);
+            }
          }
 
          function mostrarPaso() {
-            const paso = dialogosEnvidia[idxPaso];
-            plantaHref = paso.spritePlanta;
-            plantaClase = paso.clasePlanta;
+            const actual = pasosMascotas[paso];
+            hablanteEl.textContent = actual.quien;
+            textoEl.textContent = `"${actual.texto}"`;
+            aplicarAccionVisual(actual.accionExtra);
 
-            pintarEscena();
-            hablanteEl.textContent = paso.quien;
-            textoEl.textContent = `"${paso.texto}"`;
+            const esUltimo = paso >= pasosMascotas.length - 1;
+            indicadorEl.textContent = esUltimo
+               ? "Fin de la escena ✓"
+               : "Toca para continuar ➡";
+            if (cierreEl) {
+               cierreEl.style.display = esUltimo ? "flex" : "none";
+            }
 
-            caja.style.animation = "none";
-            void caja.offsetWidth;
-            caja.style.animation = "reboteSuave 0.3s ease";
-
-            const esUltimo = idxPaso >= dialogosEnvidia.length - 1;
-            indicadorEl.textContent = esUltimo ? "Diálogos terminados — elige tu regalo 👇" : "Toca para continuar ➡";
-
-            if (esUltimo) {
-               mostrarBotonRegaloOso();
-            } else {
-               accionesEl.style.display = "none";
-               accionesEl.innerHTML = "";
+            const actores = escena ? escena.querySelectorAll(".actor-pixel") : [];
+            if (actores[paso % actores.length]) {
+               reaccionarActor(actores[paso % actores.length]);
             }
          }
 
          caja.onclick = () => {
-            if (idxPaso < dialogosEnvidia.length - 1) {
-               idxPaso++;
+            if (paso < pasosMascotas.length - 1) {
+               paso++;
                mostrarPaso();
             }
          };
 
          mostrarPaso();
       }
-
+      /* Pelea contra el Cuervo Dragón */
       function resetPelea() {
          golpes = 0;
          ultimoGolpeCuervo = Date.now();
-         document.getElementById("vidaCuervo").style.width = "100%";
-         document.getElementById("textoPelea").innerText = "Golpes: 0 / 10 — ¡Ataca rápido o el cuervo lanzará fuego!";
-         document.getElementById("finalPelea").style.display = "none";
+         clearInterval(timerContraataqueCuervo);
+         const barra = document.getElementById("vidaCuervo");
+         const txt = document.getElementById("textoPelea");
+         const fin = document.getElementById("finalPelea");
+         const spPlanta = document.getElementById("spritePeleaPlanta");
+         const spCuervo = document.getElementById("spritePeleaCuervo");
 
-         const planta = document.getElementById("spritePeleaPlanta");
-         const cuervo = document.getElementById("spritePeleaCuervo");
-         if (planta) planta.classList.remove("anim-ataque-rapido", "anim-planta-golpeada");
-         if (cuervo) {
-            cuervo.classList.remove("anim-recibir-golpe", "anim-cuervo-ataca");
-            cuervo.classList.add("anim-cuervo-alerta");
+         if (barra) barra.style.width = "100%";
+         if (txt) txt.innerText = "Golpes: 0 / 10 — ¡No pares de tocar o el cuervo atacará con fuego!";
+         if (fin) fin.style.display = "none";
+         if (spPlanta) {
+            spPlanta.classList.remove("anim-ataque-rapido", "anim-planta-golpeada");
+            spPlanta.classList.add("pixel-vivo");
+         }
+         if (spCuervo) {
+            spCuervo.classList.remove("anim-cuervo-ataca", "anim-recibir-golpe");
+            spCuervo.classList.add("anim-cuervo-alerta");
          }
 
-         clearInterval(timerContraataqueCuervo);
          timerContraataqueCuervo = setInterval(() => {
-            const pantallaP4 = document.getElementById("p4");
-            if (!pantallaP4 || !pantallaP4.classList.contains("activa")) return;
-            if (golpes <= 0 || golpes >= 10) return;
-
-            if (Date.now() - ultimoGolpeCuervo > 1350) {
-               ultimoGolpeCuervo = Date.now();
-               golpes = Math.max(0, golpes - 1);
-               document.getElementById("vidaCuervo").style.width = (100 - golpes * 10) + "%";
-
-               if (cuervo) {
-                  cuervo.classList.remove("anim-cuervo-ataca");
-                  void cuervo.offsetWidth;
-                  cuervo.classList.add("anim-cuervo-ataca");
-               }
-               if (planta) {
-                  planta.classList.remove("anim-planta-golpeada");
-                  void planta.offsetWidth;
-                  planta.classList.add("anim-planta-golpeada");
-               }
-               lanzarFuegoCuervo();
-
-               document.getElementById("textoPelea").innerText =
-                  `🔥 ¡El Cuervo Dragón lanzó fuego y te quitó 1 golpe! Golpes: ${golpes} / 10`;
+            if (golpes >= 10) {
+               clearInterval(timerContraataqueCuervo);
+               return;
             }
-         }, 700);
+            if (Date.now() - ultimoGolpeCuervo > 1400) {
+               ultimoGolpeCuervo = Date.now();
+               lanzarFuegoCuervo();
+               if (spCuervo) {
+                  spCuervo.classList.remove("anim-cuervo-ataca");
+                  void spCuervo.offsetWidth;
+                  spCuervo.classList.add("anim-cuervo-ataca");
+               }
+               if (spPlanta) {
+                  spPlanta.classList.remove("anim-planta-golpeada");
+                  void spPlanta.offsetWidth;
+                  spPlanta.classList.add("anim-planta-golpeada");
+               }
+            }
+         }, 450);
       }
 
       function golpearCuervo() {
@@ -2097,184 +2524,136 @@ button:active{
          golpes++;
          ultimoGolpeCuervo = Date.now();
 
-         const planta = document.getElementById("spritePeleaPlanta");
-         const cuervo = document.getElementById("spritePeleaCuervo");
-         if (planta) {
-            planta.classList.remove("anim-ataque-rapido");
-            void planta.offsetWidth;
-            planta.classList.add("anim-ataque-rapido");
+         const spPlanta = document.getElementById("spritePeleaPlanta");
+         const spCuervo = document.getElementById("spritePeleaCuervo");
+         if (spPlanta) {
+            spPlanta.classList.remove("anim-ataque-rapido");
+            void spPlanta.offsetWidth;
+            spPlanta.classList.add("anim-ataque-rapido");
          }
-         if (cuervo) {
-            cuervo.classList.remove("anim-recibir-golpe");
-            void cuervo.offsetWidth;
-            cuervo.classList.add("anim-recibir-golpe");
+         if (spCuervo) {
+            spCuervo.classList.remove("anim-recibir-golpe");
+            void spCuervo.offsetWidth;
+            spCuervo.classList.add("anim-recibir-golpe");
          }
-         lanzarDestellos("escenarioPelea", 6);
 
-         document.getElementById("vidaCuervo").style.width = (100 - golpes * 10) + "%";
+         const restante = Math.max(0, (10 - golpes) * 10);
+         document.getElementById("vidaCuervo").style.width = restante + "%";
          document.getElementById("textoPelea").innerText = `Golpes: ${golpes} / 10`;
 
          if (golpes >= 10) {
             clearInterval(timerContraataqueCuervo);
-            if (cuervo) cuervo.classList.remove("anim-cuervo-alerta");
-            lanzarDestellos("escenarioPelea", 10);
             document.getElementById("finalPelea").style.display = "block";
          }
       }
 
-      function svgFicha(tipo) {
-         const href = tipo === "p" ? "#sprite-planta" : "#sprite-cuervo";
-         return `<svg class="sprite-pixel pixel-vivo" width="46" height="46" viewBox="0 0 16 16"><use href="${href}"/></svg>`;
-      }
-
+      /* Tres en Raya */
       function crearTablero() {
-         const t = document.getElementById("tablero");
-         t.innerHTML = "";
-         juego = ["", "", "", "", "", "", "", "", ""];
-         terminado = false;
+         juego = Array(9).fill("");
          turnojugador = true;
+         terminado = false;
          document.getElementById("turno").innerText = "Te toca a ti (plantita)";
          document.getElementById("resultado").innerText = "";
+         const tab = document.getElementById("tablero");
+         tab.innerHTML = "";
 
          for (let i = 0; i < 9; i++) {
-            const d = document.createElement("div");
-            d.className = "casilla";
-            d.onclick = () => jugar(i, d);
-            t.appendChild(d);
+            const c = document.createElement("div");
+            c.className = "casilla";
+            c.onclick = () => jugarCasilla(i, c);
+            tab.appendChild(c);
          }
       }
 
-      function elegirJugadaCuervo() { 
-         const lineas = [
-            [0, 1, 2], [3, 4, 5], [6, 7, 8],
-            [0, 3, 6], [1, 4, 7], [2, 5, 8],
-            [0, 4, 8], [2, 4, 6]
-         ];
+      function jugarCasilla(i, el) {
+         if (terminado || !turnojugador || juego[i]) return;
+         juego[i] = "P";
+         el.innerHTML = `<svg class="sprite-pixel salto-despertar" width="46" height="46" viewBox="0 0 16 16"><use href="#sprite-planta"/></svg>`;
 
-         for (const [a, b, c] of lineas) {
-            const vals = [juego[a], juego[b], juego[c]];
-            if (vals.filter(v => v === "C").length === 2 && vals.includes("")) {
-               if (juego[a] === "") return a;
-               if (juego[b] === "") return b;
-               if (juego[c] === "") return c;
-            }
+         if (revisarGanador("P")) {
+            document.getElementById("resultado").innerText = "¡Ganaste, Starlyst! La plantita celebra 🎉";
+            terminado = true;
+            return;
+         }
+         if (juego.every(x => x)) {
+            document.getElementById("resultado").innerText = "¡Empate! Qué buena partida 🤝";
+            terminado = true;
+            return;
          }
 
-         for (const [a, b, c] of lineas) {
-            const vals = [juego[a], juego[b], juego[c]];
-            if (vals.filter(v => v === "p").length === 2 && vals.includes("")) {
-               if (juego[a] === "") return a;
-               if (juego[b] === "") return b;
-               if (juego[c] === "") return c;
-            }
-         }
-
-         if (juego[4] === "") return 4;
-
-         const opuesta = [
-            [0, 8],
-            [8, 0],
-            [2, 6],
-            [6, 2]
-         ];
-         for (const [jug, op] of opuesta) {
-            if (juego[jug] === "p" && juego[op] === "") {
-               return op;
-            }
-         }
-
-         const esquinas = [0, 2, 6, 8].filter(idx => juego[idx] === "");
-         if (esquinas.length > 0) {
-            return esquinas[Math.floor(Math.random() * esquinas.length)];
-         }
-
-         const libres = juego.map((v, idx) => v === "" ? idx : null).filter(v => v !== null);
-         return libres.length > 0 ? libres[Math.floor(Math.random() * libres.length)] : null;
-      }
-
-      function jugar(i, div) { 
-         if (juego[i] !== "" || terminado || !turnojugador) return;
-         juego[i] = "p";
-         div.innerHTML = svgFicha("p");
          turnojugador = false;
-         if (revisar()) return;
-
-         document.getElementById("turno").innerText = "Turno del cuervo dragón...";
-         setTimeout(() => {
-            const r = elegirJugadaCuervo();
-            if (r === null || r === undefined) return;
-            juego[r] = "C";
-            document.querySelectorAll(".casilla")[r].innerHTML = svgFicha("C");
-            if (!revisar()) {
-               turnojugador = true;
-               document.getElementById("turno").innerText = "Te toca a ti (plantita)";
-            }
-         }, 450);
+         document.getElementById("turno").innerText = "Turno del cuervo...";
+         setTimeout(turnoCuervo, 450);
       }
 
-      function revisar() {
+      function turnoCuervo() {
+         if (terminado) return;
+         const libres = juego.map((v, idx) => v === "" ? idx : -1).filter(idx => idx !== -1);
+         if (!libres.length) return;
+         const eleccion = libres[Math.floor(Math.random() * libres.length)];
+         juego[eleccion] = "C";
+         const casillas = document.querySelectorAll("#tablero .casilla");
+         if (casillas[eleccion]) {
+            casillas[eleccion].innerHTML = `<svg class="sprite-pixel anim-flotar" width="46" height="46" viewBox="0 0 16 16"><use href="#sprite-cuervo"/></svg>`;
+         }
+
+         if (revisarGanador("C")) {
+            document.getElementById("resultado").innerText = "¡El cuervo ganó esta ronda! Intenta la revancha 🐦‍⬛";
+            terminado = true;
+            return;
+         }
+         if (juego.every(x => x)) {
+            document.getElementById("resultado").innerText = "¡Empate! Qué buena partida 🤝";
+            terminado = true;
+            return;
+         }
+
+         turnojugador = true;
+         document.getElementById("turno").innerText = "Te toca a ti (plantita)";
+      }
+
+      function revisarGanador(marca) {
          const lineas = [
             [0,1,2],[3,4,5],[6,7,8],
             [0,3,6],[1,4,7],[2,5,8],
             [0,4,8],[2,4,6]
          ];
-         const casillas = document.querySelectorAll(".casilla");
-         for (const l of lineas) {
-            if (juego[l[0]] !== "" && juego[l[0]] === juego[l[1]] && juego[l[1]] === juego[l[2]]) {
-               terminado = true;
-               l.forEach(idx => {
-                  if (casillas[idx]) casillas[idx].classList.add("ganadora");
-               });
-               if (juego[l[0]] === "p") {
-                  document.getElementById("resultado").innerText =
-                  "¡Bien jugado, Yuliana! ¡La plantita ganó el tres en raya! 🌿✨";
-               } else {
-                  document.getElementById("resultado").innerText =
-                  "¡Te ganó! Mira que hasta yo vi venir esa jugada desde la pantalla.";
-               }
-               return true;
-            }
-         }
-         if (!juego.includes("")) {
-            document.getElementById("resultado").innerText = "¡Empate amistoso! 🤝";
-            terminado = true;
-            return true;
-         }
-         return false;
+         return lineas.some(comb => comb.every(idx => juego[idx] === marca));
       }
 
+      /* Cortina final y carta */
       function cerrarCortinaFinal() {
          const cortina = document.getElementById("cortinaFinal");
-         cortina.classList.add("visible");
-         requestAnimationFrame(() => {
+         const sobre = document.getElementById("sobreCartaFinal");
+         const carta = document.getElementById("cartaAbiertaFinal");
+         const btn = document.getElementById("btnReiniciarFinal");
+         if (sobre) sobre.style.display = "block";
+         if (carta) carta.style.display = "none";
+         if (btn) btn.style.display = "none";
+         if (cortina) {
+            cortina.classList.add("visible");
             requestAnimationFrame(() => {
                cortina.classList.add("cerrada");
             });
-         });
+         }
+      }
+
+      function abrirSobreFinal() {
+         const sobre = document.getElementById("sobreCartaFinal");
+         const carta = document.getElementById("cartaAbiertaFinal");
+         const btn = document.getElementById("btnReiniciarFinal");
+         if (sobre) sobre.style.display = "none";
+         if (carta) carta.style.display = "block";
+         if (btn) btn.style.display = "inline-block";
       }
 
       function reiniciarTodo() {
          const cortina = document.getElementById("cortinaFinal");
-         cortina.classList.remove("cerrada");
-         setTimeout(() => {
-            cortina.classList.remove("visible");
-            yaDesperto = false;
-            turnoIntro = 0;
-            introTerminada = false;
-
-            const cajaIntro = document.getElementById("caja-narrador");
-            const plantaSvg = document.getElementById("svgInicioPlanta");
-            if (cajaIntro) cajaIntro.style.display = "block";
-            if (plantaSvg) {
-               plantaSvg.classList.remove("salto-despertar", "pulso-planta");
-               plantaSvg.classList.add("anim-ojos-cerrados");
-            }
-
-            document.getElementById("usoInicialPlanta").setAttribute("href", "#sprite-planta-dormida");
-            document.getElementById("zzzIndicador").innerText = "Zzz...";
-            mostrarTurnoIntro();
-            ir("p0");
-         }, 650);
+         if (cortina) {
+            cortina.classList.remove("cerrada");
+            setTimeout(() => cortina.classList.remove("visible"), 400);
+         }
+         ir("p1");
       }
    </script>
 </body>
